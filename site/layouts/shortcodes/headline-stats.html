@@ -1,0 +1,62 @@
+{{/*
+  headline-stats.html — render Home page KPI tiles from site/data/summary.json.
+*/}}
+<div class="hs-grid">
+  <div class="hs-card">
+    <div class="hs-num">{{ index .Site.Data.summary "total_datasets" }}</div>
+    <div class="hs-lbl">Datasets</div>
+  </div>
+  <div class="hs-card">
+    <div class="hs-num">{{ index .Site.Data.summary "methods_total" }}</div>
+    <div class="hs-lbl">Methods</div>
+  </div>
+  <div class="hs-card">
+    <div class="hs-num">{{ index .Site.Data.summary "metrics_total" }}</div>
+    <div class="hs-lbl">Metrics</div>
+  </div>
+  <div class="hs-card">
+    <div class="hs-num">{{ (index .Site.Data.summary "cell_count_range").max | lang.FormatNumber 0 }}</div>
+    <div class="hs-lbl">Largest cell count</div>
+  </div>
+</div>
+
+<style>
+.hs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: clamp(8px, 1.5vw, 12px);
+  margin: 0.9rem 0 1.25rem;
+}
+.hs-card {
+  background: var(--scc-surface-raised);
+  border: 1px solid var(--scc-border);
+  border-top: 4px solid var(--scc-accent-blue);
+  border-radius: 6px;
+  box-shadow: var(--scc-shadow);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: clamp(10px, 1.6vw, 18px);
+  text-align: center;
+}
+.hs-card:nth-child(2) { border-top-color: var(--scc-accent-teal); }
+.hs-card:nth-child(3) { border-top-color: var(--scc-accent-amber); }
+.hs-card:nth-child(4) { border-top-color: var(--scc-accent-rose); }
+.hs-num {
+  font-size: clamp(26px, 2.6vw, 32px);
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--scc-accent-blue);
+  line-height: 1;
+}
+.hs-card:nth-child(2) .hs-num { color: var(--scc-accent-teal); }
+.hs-card:nth-child(3) .hs-num { color: var(--scc-accent-amber); }
+.hs-card:nth-child(4) .hs-num { color: var(--scc-accent-rose); }
+.hs-lbl {
+  color: var(--scc-muted);
+  font-size: clamp(12px, 1.2vw, 15px);
+  line-height: 1.2;
+  margin-top: 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+</style>

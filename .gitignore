@@ -1,0 +1,95 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Workspace (large/generated, gitignored entirely)
+workspace/
+
+# Computational experiment outputs (kept local, not published)
+results/
+
+# Figures are rendered locally for review; publication binaries are not uploaded
+# by the code-only figure-pipeline PR.
+figures/site_shots/
+figures/_status.csv
+figures/_metric_audit.csv
+figures/fig*.png
+figures/fig*.pdf
+figures/fig*.jpg
+figures/**/*.png
+figures/**/*.pdf
+figures/**/*.jpg
+figures/fig_axis*.png
+figures/fig_axis*.pdf
+site/static/images/fig*.png
+
+# Site build artifacts
+site/public/
+site/resources/
+site/.hugo_build.lock
+
+scripts/notify.sh
+scripts/watch_*_done.sh
+
+*.canvas.tsx
+.aider*
+.codeium/
+.windsurf/
+.continue/
+
+# Environment / credentials
+.env
+.env.*
+!.env.example
+
+TRAINING_STATE.md
+KNOWN_ISSUES.md
+LAUNCH_BENCHMARK.md
+
+# Local reference checkouts
+/*CVGAE/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# LaTeX build sidecars (local only; publication/source scope is curated)
+*.aux
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*~
+
+# Pytest
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.tsbuildinfo
+
+# Jupyter
+.ipynb_checkpoints/
+*.csv.bak
+
+results/foundation_latents/*.npy
+
+# v2.1 policy shift (2026-04-30): scCCVGBen is source-only mirror.
+# Paper products and history live in the private companion repo (scCCVGBen-assets).
+/archive/

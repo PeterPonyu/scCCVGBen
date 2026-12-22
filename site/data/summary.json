@@ -1,0 +1,498 @@
+{
+  "built_at": "2026-04-29T05:11:51.085134+00:00",
+  "total_datasets": 200,
+  "restricted_datasets": 6,
+  "modality": {
+    "scRNA": 100,
+    "scATAC": 100
+  },
+  "species": {
+    "human": 133,
+    "mouse": 60,
+    "zebrafish": 5,
+    "rat": 1,
+    "pig": 1
+  },
+  "tissue_top10": {
+    "blood": 36,
+    "other": 24,
+    "unknown": 20,
+    "tumor": 19,
+    "lung": 18,
+    "brain": 12,
+    "stem_cell": 10,
+    "bone_marrow": 9,
+    "liver": 9,
+    "retina": 7
+  },
+  "species_modality": [
+    {
+      "species": "human",
+      "modality": "scATAC",
+      "count": 54
+    },
+    {
+      "species": "human",
+      "modality": "scRNA",
+      "count": 79
+    },
+    {
+      "species": "mouse",
+      "modality": "scATAC",
+      "count": 41
+    },
+    {
+      "species": "mouse",
+      "modality": "scRNA",
+      "count": 19
+    },
+    {
+      "species": "pig",
+      "modality": "scRNA",
+      "count": 1
+    },
+    {
+      "species": "rat",
+      "modality": "scRNA",
+      "count": 1
+    },
+    {
+      "species": "zebrafish",
+      "modality": "scATAC",
+      "count": 5
+    }
+  ],
+  "tissue_modality": [
+    {
+      "tissue": "adipose",
+      "modality": "scRNA",
+      "count": 1
+    },
+    {
+      "tissue": "airway",
+      "modality": "scRNA",
+      "count": 1
+    },
+    {
+      "tissue": "balf",
+      "modality": "scRNA",
+      "count": 1
+    },
+    {
+      "tissue": "bladder",
+      "modality": "scRNA",
+      "count": 2
+    },
+    {
+      "tissue": "blood",
+      "modality": "scATAC",
+      "count": 28
+    },
+    {
+      "tissue": "blood",
+      "modality": "scRNA",
+      "count": 8
+    },
+    {
+      "tissue": "bone_marrow",
+      "modality": "scATAC",
+      "count": 2
+    },
+    {
+      "tissue": "bone_marrow",
+      "modality": "scRNA",
+      "count": 7
+    },
+    {
+      "tissue": "brain",
+      "modality": "scATAC",
+      "count": 1
+    },
+    {
+      "tissue": "brain",
+      "modality": "scRNA",
+      "count": 11
+    },
+    {
+      "tissue": "breast",
+      "modality": "scRNA",
+      "count": 1
+    },
+    {
+      "tissue": "colon",
+      "modality": "scRNA",
+      "count": 1
+    },
+    {
+      "tissue": "embryo",
+      "modality": "scRNA",
+      "count": 1
+    },
+    {
+      "tissue": "gut",
+      "modality": "scATAC",
+      "count": 1
+    },
+    {
+      "tissue": "gut",
+      "modality": "scRNA",
+      "count": 1
+    },
+    {
+      "tissue": "hnscc",
+      "modality": "scRNA",
+      "count": 1
+    },
+    {
+      "tissue": "immune",
+      "modality": "scRNA",
+      "count": 1
+    },
+    {
+      "tissue": "kidney",
+      "modality": "scRNA",
+      "count": 3
+    },
+    {
+      "tissue": "liver",
+      "modality": "scATAC",
+      "count": 3
+    },
+    {
+      "tissue": "liver",
+      "modality": "scRNA",
+      "count": 6
+    },
+    {
+      "tissue": "lung",
+      "modality": "scATAC",
+      "count": 11
+    },
+    {
+      "tissue": "lung",
+      "modality": "scRNA",
+      "count": 7
+    },
+    {
+      "tissue": "muscle",
+      "modality": "scRNA",
+      "count": 3
+    },
+    {
+      "tissue": "neural",
+      "modality": "scRNA",
+      "count": 1
+    },
+    {
+      "tissue": "neuro",
+      "modality": "scRNA",
+      "count": 1
+    },
+    {
+      "tissue": "other",
+      "modality": "scATAC",
+      "count": 19
+    },
+    {
+      "tissue": "other",
+      "modality": "scRNA",
+      "count": 5
+    },
+    {
+      "tissue": "ovary",
+      "modality": "scRNA",
+      "count": 1
+    },
+    {
+      "tissue": "pancreas",
+      "modality": "scRNA",
+      "count": 3
+    },
+    {
+      "tissue": "pbmc",
+      "modality": "scATAC",
+      "count": 1
+    },
+    {
+      "tissue": "pbmc",
+      "modality": "scRNA",
+      "count": 3
+    },
+    {
+      "tissue": "pdx",
+      "modality": "scATAC",
+      "count": 1
+    },
+    {
+      "tissue": "retina",
+      "modality": "scATAC",
+      "count": 5
+    },
+    {
+      "tissue": "retina",
+      "modality": "scRNA",
+      "count": 2
+    },
+    {
+      "tissue": "skin",
+      "modality": "scATAC",
+      "count": 3
+    },
+    {
+      "tissue": "skin",
+      "modality": "scRNA",
+      "count": 1
+    },
+    {
+      "tissue": "stem_cell",
+      "modality": "scATAC",
+      "count": 3
+    },
+    {
+      "tissue": "stem_cell",
+      "modality": "scRNA",
+      "count": 7
+    },
+    {
+      "tissue": "stomach",
+      "modality": "scRNA",
+      "count": 1
+    },
+    {
+      "tissue": "tcell",
+      "modality": "scRNA",
+      "count": 1
+    },
+    {
+      "tissue": "thymus",
+      "modality": "scRNA",
+      "count": 1
+    },
+    {
+      "tissue": "tumor",
+      "modality": "scATAC",
+      "count": 4
+    },
+    {
+      "tissue": "tumor",
+      "modality": "scRNA",
+      "count": 15
+    },
+    {
+      "tissue": "unknown",
+      "modality": "scATAC",
+      "count": 18
+    },
+    {
+      "tissue": "unknown",
+      "modality": "scRNA",
+      "count": 2
+    }
+  ],
+  "cell_count_range": {
+    "min": 585,
+    "median": 8639,
+    "max": 737280
+  },
+  "cell_count_missing": 18,
+  "cell_count_hist": [
+    {
+      "bin": "<1k",
+      "count": 2
+    },
+    {
+      "bin": "1–3k",
+      "count": 9
+    },
+    {
+      "bin": "3–10k",
+      "count": 95
+    },
+    {
+      "bin": "10–30k",
+      "count": 50
+    },
+    {
+      "bin": "30–100k",
+      "count": 16
+    },
+    {
+      "bin": "100–300k",
+      "count": 8
+    },
+    {
+      "bin": "300k–1M",
+      "count": 2
+    },
+    {
+      "bin": ">1M",
+      "count": 0
+    }
+  ],
+  "submission_year_timeline": [
+    {
+      "year": 2016,
+      "count": 1
+    },
+    {
+      "year": 2017,
+      "count": 1
+    },
+    {
+      "year": 2018,
+      "count": 8
+    },
+    {
+      "year": 2019,
+      "count": 11
+    },
+    {
+      "year": 2020,
+      "count": 19
+    },
+    {
+      "year": 2021,
+      "count": 24
+    },
+    {
+      "year": 2022,
+      "count": 32
+    },
+    {
+      "year": 2023,
+      "count": 38
+    },
+    {
+      "year": 2024,
+      "count": 28
+    },
+    {
+      "year": 2025,
+      "count": 10
+    }
+  ],
+  "pubmed_top15": [
+    {
+      "id": "GSE128033",
+      "GSE": "GSE128033",
+      "pubmed_id": "31221805; 37706427; 37566492",
+      "cell_count": 737280,
+      "species": "human",
+      "modality": "scRNA"
+    },
+    {
+      "id": "GSE247719",
+      "GSE": "GSE247719",
+      "pubmed_id": "39607904",
+      "cell_count": 696410,
+      "species": "mouse",
+      "modality": "scRNA"
+    },
+    {
+      "id": "GSE164378",
+      "GSE": "GSE164378",
+      "pubmed_id": "34062119",
+      "cell_count": 161764,
+      "species": "human",
+      "modality": "scRNA"
+    },
+    {
+      "id": "GSE262288",
+      "GSE": "GSE262288",
+      "pubmed_id": "39955556",
+      "cell_count": 157518,
+      "species": "human",
+      "modality": "scRNA"
+    },
+    {
+      "id": "GSE222369",
+      "GSE": "GSE222369",
+      "pubmed_id": "37467318",
+      "cell_count": 138805,
+      "species": "human",
+      "modality": "scRNA"
+    },
+    {
+      "id": "GSE235787",
+      "GSE": "GSE235787",
+      "pubmed_id": "38593781",
+      "cell_count": 113495,
+      "species": "human",
+      "modality": "scRNA"
+    },
+    {
+      "id": "GSE181061",
+      "GSE": "GSE181061",
+      "pubmed_id": "35668194",
+      "cell_count": 108421,
+      "species": "human",
+      "modality": "scRNA"
+    },
+    {
+      "id": "GSE190604",
+      "GSE": "GSE190604",
+      "pubmed_id": "35113687",
+      "cell_count": 103805,
+      "species": "human",
+      "modality": "scRNA"
+    },
+    {
+      "id": "GSE189070",
+      "GSE": "GSE189070",
+      "pubmed_id": "35816276",
+      "cell_count": 103446,
+      "species": "mouse",
+      "modality": "scRNA"
+    },
+    {
+      "id": "GSE120926",
+      "GSE": "GSE120926",
+      "pubmed_id": "32901110",
+      "cell_count": 102525,
+      "species": "human",
+      "modality": "scRNA"
+    },
+    {
+      "id": "GSE253355",
+      "GSE": "GSE253355",
+      "pubmed_id": "38714197",
+      "cell_count": 99846,
+      "species": "human",
+      "modality": "scRNA"
+    },
+    {
+      "id": "GSE120446",
+      "GSE": "GSE120446",
+      "pubmed_id": "30518681",
+      "cell_count": 90653,
+      "species": "human",
+      "modality": "scRNA"
+    },
+    {
+      "id": "GSE149689",
+      "GSE": "GSE149689",
+      "pubmed_id": "32651212; 36229591",
+      "cell_count": 85144,
+      "species": "human",
+      "modality": "scRNA"
+    },
+    {
+      "id": "GSE225600",
+      "GSE": "GSE225600",
+      "pubmed_id": "36594618",
+      "cell_count": 81683,
+      "species": "human",
+      "modality": "scRNA"
+    },
+    {
+      "id": "GSE222002",
+      "GSE": "GSE222002",
+      "pubmed_id": "38609488",
+      "cell_count": 78315,
+      "species": "mouse",
+      "modality": "scRNA"
+    }
+  ],
+  "methods_total": 32,
+  "metrics_total": 20
+}

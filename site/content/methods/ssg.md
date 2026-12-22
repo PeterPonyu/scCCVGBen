@@ -1,0 +1,30 @@
+---
+title: "SSG"
+type: docs
+weight: 111
+geekdocHidden: false
+---
+
+# SSG
+
+| Field | Value |
+|-------|-------|
+| **Family** | message-pass |
+| **Group** | scCCVGBen graph encoder |
+
+## Description
+
+Simple Spectral Graph Conv (Zhu 2021)
+
+## Role in scCCVGBen
+
+Axis A (encoder-variation) sweep: scCCVGBen trains a latent representation
+with this message-passing / attention module while holding the graph fixed
+to k-NN Euclidean. Benchmark naming for sweep rows: `scCCVGBen_SSG`.
+
+
+---
+
+<small>scCCVGBen benchmark tests each method against the same 200 public dataset
+records and curated 20 publication-display metrics; see the [Methods index](../)
+for the full set.</small>

@@ -1,0 +1,71 @@
+{
+  "built_at": "2026-04-24T02:52:55.941868+00:00",
+  "total_datasets": 200,
+  "by_modality": {
+    "scrna": 100,
+    "scatac": 100
+  },
+  "by_species_manifest_corrected": {
+    "human": 133,
+    "mouse": 60,
+    "zebrafish": 5,
+    "rat": 1,
+    "pig": 1
+  },
+  "by_modality_species": {
+    "human": {
+      "scatac": 54,
+      "scrna": 79
+    },
+    "mouse": {
+      "scatac": 41,
+      "scrna": 19
+    },
+    "pig": {
+      "scatac": 0,
+      "scrna": 1
+    },
+    "rat": {
+      "scatac": 0,
+      "scrna": 1
+    },
+    "zebrafish": {
+      "scatac": 5,
+      "scrna": 0
+    }
+  },
+  "metadata_source": "Public GEO/ENA metadata plus local validation/revised-methodology audit records for reviewer-private GSE266511 samples",
+  "metadata_artifacts": {
+    "raw_cache": "data/geo_metadata_cache.json",
+    "processed_manifest": "data/benchmark_manifest.csv",
+    "datasets_index": "scccvgben/data/datasets.csv",
+    "validation_report": "data/data_validation.csv",
+    "species_audit_v2": "data/species_audit_v2.csv"
+  },
+  "training_config": {
+    "hvg_count": 2000,
+    "cells_subsample": 3000,
+    "matches_scCCVGBen_revised_benchmark": true,
+    "evidence": [
+      "reference supplement/run_hyperparam_sensitivity.py:192 N_TOP_GENES=2000",
+      "reference supplement/run_runtime_profiling.py:66 DEFAULT_HVG=2000",
+      "reference supplement/CGVAE1_supplement.ipynb (n_top_genes=2000, subsample to 3000)"
+    ]
+  },
+  "strict_inclusion_rules": {
+    "cellranger_only": true,
+    "raw_count_matrix_only": true,
+    "date_coded_names_excluded": true,
+    "fu_et_al_excluded": true,
+    "duplicates_dedup_by_GSE": true,
+    "atlas_scale_limit": "<5M cells & <1000 obs/var ratio",
+    "species_from_online_GEO": true,
+    "private_GEO_entries": "6 GSE266511 scATAC GSMs retained; official GEO pages are private until Jun 09 2026, and local validation/revised-methodology audit records mark them as human BCG-vaccination samples"
+  },
+  "gap_resolution_history": [
+    "64 species labels corrected via GEOparse organism_ch1",
+    "6 GSE266511 BCG-vaccination scATAC GSMs resolved from local validation and revised-methodology audit records while GEO remains reviewer-private",
+    "smallest verified scATAC rows retained to maintain 100/100",
+    "setty filename resolved to PRJEB37166 human (CD34+ hematopoiesis, Setty et al)"
+  ]
+}

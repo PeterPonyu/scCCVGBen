@@ -1,0 +1,30 @@
+---
+title: "highBeta"
+type: docs
+weight: 130
+geekdocHidden: false
+---
+
+# highBeta
+
+| Field | Value |
+|-------|-------|
+| **Family** | baseline |
+| **Group** | Dimensionality-reduction baseline |
+
+## Description
+
+Hyper-parameterised VAE with high β (β=100)
+
+## Role in scCCVGBen
+
+Axis C (baseline comparison): this method produces a latent embedding
+evaluated with the same curated 20 publication-display metrics as scCCVGBen. Benchmark naming: `highBeta`
+(row label is the method name itself, with no scCCVGBen prefix).
+
+
+---
+
+<small>scCCVGBen benchmark tests each method against the same 200 public dataset
+records and curated 20 publication-display metrics; see the [Methods index](../)
+for the full set.</small>

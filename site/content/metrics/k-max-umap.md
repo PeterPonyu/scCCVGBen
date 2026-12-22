@@ -1,0 +1,23 @@
+---
+title: "K_max_umap"
+type: docs
+weight: 106
+geekdocHidden: false
+---
+
+# K_max_umap
+
+| Field | Value |
+|-------|-------|
+| **Group** | Dimensionality-reduction evaluation (UMAP + tSNE) |
+| **Source** | `DRE` |
+| **Direction** | — |
+
+## Description
+
+Argmax of Q_NX(k) — optimal neighbourhood scale
+
+---
+
+<small>Every method's latent embedding is scored against this metric across all
+200 benchmark datasets; see the [Metrics index](../) for the full set.</small>

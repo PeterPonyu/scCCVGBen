@@ -1,0 +1,16 @@
+baseURL = "https://peterponyu.github.io/scCCVGBen/"
+languageCode = "en-us"
+title = "scCCVGBen — Benchmark Atlas"
+theme = "hugo-book"
+
+[params]
+  description = "Multi-encoder, multi-graph, baseline benchmark for scCCVGBen on 200 scRNA+scATAC datasets"
+  BookSearch = true
+  BookToC = true
+  SccFontScaleDefault = "xlarge"
+  CiteDOI = "https://doi.org/10.3389/fgene.2026.1822168"
+  CiteCode = "https://github.com/PeterPonyu/scCCVGBen"
+  CiteSite = "https://peterponyu.github.io/scccvgben-next/"
+  SeriesHomepage = "https://peterponyu.github.io/"
+  SeriesSCPortal = "https://peterponyu.github.io/scportal/"
+  SeriesAutoSelect = "https://peterponyu.github.io/scportal/autoselect/"
