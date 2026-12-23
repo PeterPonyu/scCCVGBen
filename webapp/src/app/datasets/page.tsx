@@ -23,7 +23,7 @@ export default async function DatasetsPage() {
           <h1 className="text-3xl font-bold tracking-tight text-slate-900">Datasets</h1>
           <p className="text-slate-500 mt-1 text-sm">
             {datasets.length} benchmark records spanning scRNA and scATAC modalities
-            {restricted ? ` (${restricted} restricted-access rows redacted for public display)` : ''}.
+            {restricted ? ` (${restricted} without a public accession)` : ''}.
           </p>
         </div>
         {/* Modality summary pills */}

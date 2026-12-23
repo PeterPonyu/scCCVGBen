@@ -57,8 +57,8 @@ export default async function HomePage() {
     },
     {
       value: restricted,
-      label: 'Redacted rows',
-      sub: 'Public-safe restricted-access records',
+      label: 'Without an accession',
+      sub: 'Records whose data have no public accession',
       href: '/datasets',
       accent: 'from-slate-500 to-slate-600',
       bg: 'bg-slate-50',
@@ -79,8 +79,8 @@ export default async function HomePage() {
               scCCVGBen
             </h1>
             <p className="mt-5 text-lg leading-8 text-slate-600">
-              A polished Next.js companion site for the scCCVGBen manuscript, generated from sanitized
-              benchmark metadata and designed to double as a publication-grade online resource figure.
+              The data sets, methods and metrics of the scCCVGBen benchmark. Each record has its own page
+              with a link to GEO, and to the other public sites that use the same data.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
@@ -94,7 +94,7 @@ export default async function HomePage() {
                 href="/resource-integration"
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-teal-400 hover:text-teal-700"
               >
-                View resource graph
+                See the connected sites
               </Link>
               <a
                 href={CITE.doi}
@@ -111,17 +111,14 @@ export default async function HomePage() {
             <div className="rounded-3xl border border-slate-200 bg-slate-950 p-5 text-white shadow-inner">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-teal-200">Public graph</p>
-                  <h2 className="mt-1 text-xl font-bold">Homepage → scPortal → scCCVGBen</h2>
-                </div>
-                <div className="rounded-full bg-teal-400/15 px-3 py-1 text-xs font-semibold text-teal-100">
-                  indexable
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-teal-200">Public sites</p>
+                  <h2 className="mt-1 text-xl font-bold">Homepage → SCPortal → scCCVGBen</h2>
                 </div>
               </div>
               <div className="mt-5 grid gap-3">
                 {[
-                  ['PeterPonyu homepage', 'Identity root and route strip'],
-                  ['scPortal', 'Discovery hub for public resources'],
+                  ['Homepage', 'Papers, software and the index of all public pages'],
+                  ['SCPortal', 'Data sets, metrics and models of all benchmark sites'],
                   ['scCCVGBen', `${formatNumber(datasets.length)} records · ${totalMethods} methods · ${summary.metrics_total} metrics`],
                 ].map(([title, sub], index) => (
                   <div key={title} className="flex items-center gap-3 rounded-2xl bg-white/8 p-3 ring-1 ring-white/10">
@@ -167,7 +164,7 @@ export default async function HomePage() {
           <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">Explore the resource</h2>
-              <p className="mt-2 text-sm text-slate-600">Publication-ready pages use public-safe identifiers and server-rendered metadata.</p>
+              <p className="mt-2 text-sm text-slate-600">Data sets, methods and metrics, each with their own pages.</p>
             </div>
             <Link href="/supplementary-figure" className="text-sm font-semibold text-teal-700 hover:text-teal-800">
               Open figure layout →
@@ -175,9 +172,9 @@ export default async function HomePage() {
           </div>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {[
-              ['Datasets', `/datasets`, `${datasets.length} public-safe records with searchable accession, modality, species and tissue metadata.`, 'teal'],
+              ['Datasets', `/datasets`, `${datasets.length} records, searchable by accession, modality, species and tissue.`, 'teal'],
               ['Methods', '/methods', `${methods.scCCVGBen_encoders.length} encoders, ${methods.graph_constructions.length} graph builders and ${methods.baselines.length} baselines.`, 'violet'],
-              ['Metrics', '/metrics', `${summary.metrics_total} publication-display metrics across BEN, DRE and LSE suites.`, 'amber'],
+              ['Metrics', '/metrics', `${summary.metrics_total} metrics in three groups: BEN, DRE and LSE.`, 'amber'],
             ].map(([title, href, body, tone]) => (
               <Link key={title} href={href} className="card-hover block rounded-3xl border border-slate-200 bg-white p-6 shadow-sm hover:border-teal-200">
                 <div className={`mb-4 h-2 w-16 rounded-full ${tone === 'teal' ? 'bg-teal-500' : tone === 'violet' ? 'bg-violet-500' : 'bg-amber-500'}`} />

@@ -36,10 +36,10 @@ export default async function SupplementaryFigurePage() {
   return (
     <main className="mx-auto max-w-[1500px] overflow-x-hidden bg-slate-50 px-3 py-4 sm:px-5 sm:py-5 print:bg-white">
       <div className="mb-4 rounded-[2rem] border border-teal-100 bg-gradient-to-r from-teal-50 via-white to-amber-50 p-4 sm:p-5">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-700 sm:text-lg lg:text-xl lg:tracking-[0.28em]">Supplementary Figure S1 source route</p>
-        <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">Next.js online benchmark resource</h1>
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-700 sm:text-lg lg:text-xl lg:tracking-[0.28em]">Supplementary Figure S1</p>
+        <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">Online benchmark resource</h1>
         <p className="mt-1 max-w-4xl text-base leading-6 text-slate-600 sm:text-lg lg:text-xl lg:leading-5">
-          This route is a browser-rendered companion layout for publication screenshots. It reuses the same sanitized JSON payload as the exported site and presents a compact six-panel online-resource summary.
+          Six panels that sum up this site. They are drawn from the same data files as its pages.
         </p>
       </div>
 
@@ -49,8 +49,8 @@ export default async function SupplementaryFigurePage() {
             {[
               ['Records', datasets.length, 'balanced scRNA/scATAC'],
               ['Methods', methodTotal, 'encoders + graph + baselines'],
-              ['Metrics', metricTotal, 'publication-display scores'],
-              ['Redacted', restricted, 'restricted public rows'],
+              ['Metrics', metricTotal, 'BEN, DRE and LSE'],
+              ['No accession', restricted, 'data without a public accession'],
             ].map(([label, value, sub]) => (
               <div key={String(label)} className="rounded-2xl border border-slate-200 bg-slate-50 p-3">
                 <div className="text-2xl font-black text-teal-700">{value}</div>
@@ -60,17 +60,17 @@ export default async function SupplementaryFigurePage() {
             ))}
           </div>
           <div className="mt-3 rounded-2xl border border-teal-100 bg-teal-50 p-3">
-            <div className="text-xl font-bold uppercase tracking-[0.18em] text-teal-700">Publication-safe contract</div>
+            <div className="text-xl font-bold uppercase tracking-[0.18em] text-teal-700">Where the records come from</div>
             <p className="mt-1 text-sm leading-5 text-slate-700 sm:text-base lg:text-xl">
-              The figure, static export and supplementary table are generated from the same sanitized manifest: public accessions remain linkable, while restricted rows keep cohort-level reproducibility without disclosing nonpublic accession or file tokens.
+              This figure, the site and the supplementary table are built from one list of records. A record with a public accession links to GEO; the others give modality, species and tissue only.
             </p>
           </div>
           <div className="mt-3 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2 sm:text-base lg:text-xl">
             {[
-              ['JSON export', 'sanitized site/data payload'],
-              ['Static pages', '261 generated routes'],
-              ['Submission audit', '0 leak findings'],
-              ['Public graph', 'homepage + scPortal linked'],
+              ['scRNA-seq', `${summary.modality.scRNA} records`],
+              ['scATAC-seq', `${summary.modality.scATAC} records`],
+              ['Species', Object.keys(summary.species).join(', ')],
+              ['Linked from', 'homepage and SCPortal'],
             ].map(([label, value]) => (
               <div key={label} className="rounded-2xl border border-slate-200 bg-white p-2.5">
                 <div className="font-semibold uppercase tracking-wide text-slate-400">{label}</div>
@@ -151,9 +151,9 @@ export default async function SupplementaryFigurePage() {
         <Panel letter="F" title="Online resource integration">
           <div className="grid gap-2.5">
             {[
-              ['PeterPonyu homepage', 'Identity root lists scCCVGBen in the public graph route strip.'],
-              ['scPortal', 'Discovery hub connects datasets, benchmarks, models and public tools.'],
-              ['scCCVGBen resource', 'Static Next.js export serves searchable benchmark metadata and paper figures.'],
+              ['Homepage', 'Papers, software and one index of all data sets, metrics and methods.'],
+              ['SCPortal', 'Links the data sets, metrics and models of all benchmark sites.'],
+              ['scCCVGBen', 'Searchable data cards, methods and metrics of this benchmark.'],
             ].map(([title, text], index) => (
               <div key={title} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3">
                 <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-600 text-xl font-black text-white">{index + 1}</span>

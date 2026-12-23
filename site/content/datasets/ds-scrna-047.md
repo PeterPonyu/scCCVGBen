@@ -10,7 +10,7 @@ geekdocHidden: false
 | Field | Value |
 |-------|-------|
 | **Dataset ID** | `ds-scrna-047` |
-| **GSE / GSM accession** | PRJEB37166 |
+| **GSE / GSM accession** | [PRJEB37166](https://www.ebi.ac.uk/ena/browser/view/PRJEB37166) |
 | **Modality** | scRNA |
 | **Species** | human |
 | **Tissue** | other |

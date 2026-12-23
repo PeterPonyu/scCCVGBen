@@ -157,7 +157,8 @@ table.dataTable.order-column.stripe tbody tr.even > .sorting_1 {
         const keyLink = document.createElement("a");
         keyLink.className = "dt-key-link dataset-key";
         const datasetId = d.filename_key || d.id || d.GSE || "";
-        const slug = String(datasetId).replace(/[^A-Za-z0-9_\-]+/g, "_").replace(/^_|_$/g, "");
+        // Hugo publishes page paths in lower case, and GitHub Pages is case-sensitive.
+        const slug = String(datasetId).replace(/[^A-Za-z0-9_\-]+/g, "_").replace(/^_|_$/g, "").toLowerCase();
         keyLink.href = {{ "datasets/" | relURL }} + slug + "/";
         keyLink.textContent = datasetId;
         tdKey.appendChild(keyLink);

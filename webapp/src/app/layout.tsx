@@ -83,6 +83,8 @@ export default function RootLayout({
             </span>
           </div>
         </footer>
+        {/* the strip that joins the public sites; it lives in the homepage repository */}
+        <script src="/assets/chain/chain.js" defer />
       </body>
     </html>
   );

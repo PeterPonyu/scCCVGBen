@@ -236,7 +236,7 @@ def build_datasets() -> list[dict]:
             cell_count = validation_counts.get(filename_key, 0)
             cell_count_status = "validated_n_obs" if cell_count > 0 else "not_reported"
         geo_title   = _sanitize_text(_clean_value(r.get("geo_title")))
-        geo_url     = _clean_value(r.get("scrna_geo_source"))
+        geo_url     = _clean_value(r.get("scrna_geo_source")) or _accession_url(gse)
         pubmed      = _clean_value(r.get("geo_pubmed_id"))
         subdate     = _clean_value(r.get("geo_submission_date"))
         source_name = _sanitize_text(_clean_value(r.get("geo_source_name")))
@@ -555,7 +555,7 @@ geekdocHidden: false
 | **Modality** | {modality} |
 | **Species** | {species} |
 | **Tissue** | {tissue} |
-| **Cell count** | {cell_count:,} |
+| **Cell count** | {cell_count} |
 | **PubMed** | {pubmed_link} |
 | **Submission date** | {submission_date} |
 | **Source name (GEO)** | {source_name} |
@@ -592,13 +592,14 @@ def write_dataset_pages(datasets: list[dict]) -> int:
         public_id = d.get("id") or d.get("GSE")
         if not public_id:
             continue
-        gse_link = (
-            f"[{d['GSE']}]({d['geo_url']})" if d.get("geo_url") else d.get("GSE", "—")
-        )
-        pubmed_link = (
-            f"[PMID:{d['pubmed_id']}](https://pubmed.ncbi.nlm.nih.gov/{d['pubmed_id']}/)"
-            if d.get("pubmed_id") else "—"
-        )
+        accession = d.get("GSE") or "—"
+        geo_url = d.get("geo_url") or _accession_url(accession)
+        gse_link = f"[{accession}]({geo_url})" if geo_url else accession
+        # A record can list several PubMed numbers ("30206190; 39014482"): one link each.
+        pubmed_link = ", ".join(
+            f"[PMID:{p}](https://pubmed.ncbi.nlm.nih.gov/{p}/)"
+            for p in re.findall(r"\d+", str(d.get("pubmed_id") or ""))
+        ) or "—"
         page = DATASET_PAGE_TEMPLATE.format(
             title=public_id,
             display_title=public_id,
@@ -608,7 +609,7 @@ def write_dataset_pages(datasets: list[dict]) -> int:
             modality=d.get("modality", ""),
             species=d.get("species", "unknown"),
             tissue=d.get("tissue", "unknown"),
-            cell_count=int(d.get("cell_count", 0) or 0),
+            cell_count=f"{int(d['cell_count']):,}" if d.get("cell_count") else "not reported",
             pubmed_link=pubmed_link,
             submission_date=d.get("submission_date", "—") or "—",
             source_name=d.get("source_name", "—") or "—",
@@ -618,6 +619,15 @@ def write_dataset_pages(datasets: list[dict]) -> int:
         (ds_dir / f"{_slugify_filename(public_id)}.md").write_text(page, encoding="utf-8")
         written += 1
     return written
+
+
+def _accession_url(accession: str) -> str:
+    """Public page of a GEO series or sample, or of an ENA project; empty for anything else."""
+    if re.fullmatch(r"GS[EM]\d+", accession or ""):
+        return f"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={accession}"
+    if re.fullmatch(r"PRJ[A-Z]{2}\d+", accession or ""):
+        return f"https://www.ebi.ac.uk/ena/browser/view/{accession}"
+    return ""
 
 
 def _slugify_filename(name: str) -> str:

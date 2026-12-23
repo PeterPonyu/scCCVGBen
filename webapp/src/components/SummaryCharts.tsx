@@ -84,24 +84,24 @@ export default function SummaryCharts({ summary }: { summary: Summary }) {
         <div>
           <h2 className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">Cohort analytics</h2>
           <p className="mt-2 max-w-2xl text-sm text-slate-600">
-            Data-driven summaries rendered directly in the Next.js export; these panels replace the earlier placeholder chart cards.
+            Cell counts, submission years, tissues and modalities of the benchmark records.
           </p>
         </div>
         <div className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-500">
-          {summary.restricted_datasets ?? 0} restricted rows redacted publicly
+          {summary.restricted_datasets ?? 0} records without a public accession
         </div>
       </div>
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <ChartCard title="Cell-count distribution" subtitle={`Positive-count range ${formatNumber(summary.cell_count_range.min)}–${formatNumber(summary.cell_count_range.max)} cells; ${summary.cell_count_missing ?? 0} entries report counts as unavailable.`}>
+        <ChartCard title="Cell-count distribution" subtitle={`Positive-count range ${formatNumber(summary.cell_count_range.min)}–${formatNumber(summary.cell_count_range.max)} cells; ${summary.cell_count_missing ?? 0} records have no count.`}>
           <Bars data={cellBins} />
         </ChartCard>
-        <ChartCard title="Submission year timeline" subtitle="Last 12 submission years represented in the public manifest.">
+        <ChartCard title="Submission year timeline" subtitle="The last 12 submission years.">
           <Timeline data={years} />
         </ChartCard>
-        <ChartCard title="Top tissues" subtitle="Canonical tissue labels inferred from manifest and GEO text.">
+        <ChartCard title="Top tissues" subtitle="Tissue labels taken from the GEO text.">
           <Bars data={tissues} />
         </ChartCard>
-        <ChartCard title="Modality balance" subtitle="Benchmark design enforces equal scRNA/scATAC coverage.">
+        <ChartCard title="Modality balance" subtitle="Equal numbers of scRNA-seq and scATAC-seq records.">
           <Bars data={modality} />
         </ChartCard>
       </div>

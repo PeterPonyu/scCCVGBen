@@ -130,7 +130,7 @@ export default async function DatasetDetailPage({ params }: Props) {
                 </a>
               ) : (
                 <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 text-slate-500 bg-slate-50">
-                  Accession redacted for public display
+                  No public accession
                 </span>
               )}
               {pubmedId && (
