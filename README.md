@@ -21,7 +21,15 @@ The repository carries:
 pip install scccvgben
 ```
 
-The reference graph model also needs `torch-sparse` (`pip install "scccvgben[sparse]"`, with a wheel that matches your PyTorch build). To regenerate the benchmark, clone the repository and run `pip install -e ".[dev,full]"`.
+This installs PyTorch 2.15 or older: PyTorch 2.16 removed `torch.jit.script`, which PyTorch Geometric 2.8.1 still needs.
+
+The reference graph model also needs `torch-sparse` and `torch-scatter`, in builds that match your PyTorch. The newest ones are for PyTorch 2.12:
+
+```bash
+pip install "scccvgben[sparse]" "torch==2.12.*" -f https://data.pyg.org/whl/torch-2.12.0+cpu.html
+```
+
+For a GPU, put your CUDA version in place of `cpu`, for example `cu130`. To regenerate the benchmark, clone the repository and install `".[dev,full]"` the same way.
 
 ## Reproduce
 
