@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{- $name := .Title }}{{ $l := site.Data.labels -}}
+{{- $group := "" }}{{ $m := dict }}{{ $all := slice -}}
+{{- range $g := slice "scCCVGBen_encoders" "graph_constructions" "baselines" }}{{ range index site.Data.methods $g }}{{ $all = $all | append .name }}{{ if eq .name $name }}{{ $group = $g }}{{ $m = . }}{{ end }}{{ end }}{{ end -}}
+{{- $gl := index $l.groups $group -}}
+{{- $label := $name }}{{ if eq $group "scCCVGBen_encoders" }}{{ $label = printf "scCCVGBen_%s" $name }}{{ else if eq $group "graph_constructions" }}{{ $label = printf "scCCVGBen_GAT_%s" $name }}{{ end -}}
+<div class="f-wrap a-rec" data-kind="methods">
+  <nav class="a-path" aria-label="Place in the atlas"><a href="{{ "methods/" | relURL }}">Methods</a><span aria-hidden="true">/</span><a href="{{ printf "methods/#%s" (cond (eq $group "baselines") "baselines" (cond (eq $group "graph_constructions") "graphs" "encoders")) | relURL }}">{{ index $gl 0 }}</a></nav>
+  <div class="f-two">
+    <div><h1>{{ replace $name "_" "_<wbr>" | safeHTML }}</h1>
+      <p class="f-lead">{{ $m.description }}</p>
+      <div class="f-row"><a class="f-btn is-quiet" href="{{ site.Params.CiteSite }}methods/{{ $name }}/">Open its card</a></div></div>
+    <dl class="f-facts">
+      <div{{ if ne $group "scCCVGBen_encoders" }} class="is-2"{{ end }}><dt>Group</dt><dd>{{ index $gl 1 }}</dd></div>
+      {{- if eq $group "scCCVGBen_encoders" }}<div><dt>Family</dt><dd>{{ index $l.family $m.family }}</dd></div>{{ end }}
+      <div class="is-2"><dt>Row label in the benchmark</dt><dd class="f-mono">{{ replace $label "_" "_<wbr>" | safeHTML }}</dd></div>
+      <div class="a-wide"><dt>Role in the benchmark</dt><dd class="a-thin">{{ index $gl 2 }}</dd></div>
+    </dl>
+  </div>
+  {{- if eq $group "graph_constructions" }}
+  <div class="a-near">{{ partial "graphs.html" (dict "fixed" $name) }}</div>
+  {{- end }}
+  {{- if eq $group "baselines" }}
+  <section class="a-near"><h2>The other baselines</h2><ul class="a-list is-wide">
+    {{- range where site.Data.methods.baselines "name" "ne" $name }}<li><a href="{{ printf "methods/%s/" (partial "fn/slug.html" .name) | relURL }}">{{ .name }}</a><span>{{ .description }}</span></li>{{ end }}
+  </ul></section>
+  {{- else }}
+  <section class="a-near"><h2>What was run</h2>
+    <p>{{ if eq $group "graph_constructions" }}{{ if eq $name "kNN_euclidean" }}All 14 encoders were run on this graph.{{ else }}GAT was run on this graph.{{ end }}{{ else if eq $name "GAT" }}GAT was run on all five graphs.{{ else }}{{ $name }} was run on the k-NN Euclidean graph.{{ end }} A filled well is a version of scCCVGBen that was run.</p>
+    {{ partial "matrix.html" (dict "row" (cond (eq $group "scCCVGBen_encoders") $name "") "col" (cond (eq $group "graph_constructions") $name "")) }}</section>
+  {{- end }}
+  {{ partial "turn.html" (dict "list" $all "name" $name "section" "methods" "word" "method") }}
+</div>
+{{ end }}

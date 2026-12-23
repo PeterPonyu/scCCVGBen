@@ -1,0 +1,15 @@
+{{- /* the register: the tissues from A to Z, "other" and "unknown" last; inside a tissue RNA before ATAC, then by accession number */ -}}
+{{- $groups := slice -}}
+{{- $seen := slice -}}
+{{- range site.Data.datasets }}{{ if not (in $seen .tissue) }}{{ $seen = $seen | append .tissue }}{{ end }}{{ end -}}
+{{- range $t := $seen -}}
+  {{- $rows := slice -}}
+  {{- range where site.Data.datasets "tissue" $t -}}
+    {{- $rows = $rows | append (merge . (dict "order" (printf "%s%012s" (cond (eq .modality "scRNA") "a" "b") (replaceRE `\D` "" .id)))) -}}
+  {{- end -}}
+  {{- $name := partial "fn/tissue.html" $t -}}
+  {{- $note := "" -}}
+  {{- with index site.Data.labels.tissue $t }}{{ if gt (len .) 1 }}{{ $note = index . 1 }}{{ end }}{{ end -}}
+  {{- $groups = $groups | append (dict "tissue" $t "name" $name "note" $note "order" (printf "%s%s" (cond (in (slice "other" "unknown") $t) "zzz " "") (lower $name)) "rows" (sort $rows "order")) -}}
+{{- end -}}
+{{- return (sort $groups "order") -}}

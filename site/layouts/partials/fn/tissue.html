@@ -1,0 +1,3 @@
+{{- /* the printed name of a tissue: labels.json, else the word with a capital */ -}}
+{{- $l := index site.Data.labels.tissue . -}}
+{{- return (cond (ne $l nil) (index (default (slice "") $l) 0) (humanize .)) -}}

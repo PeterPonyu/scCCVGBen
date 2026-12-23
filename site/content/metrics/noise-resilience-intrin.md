@@ -1,23 +1,4 @@
 ---
 title: "noise_resilience_intrin"
-type: docs
 weight: 118
-geekdocHidden: false
 ---
-
-# noise_resilience_intrin
-
-| Field | Value |
-|-------|-------|
-| **Group** | Latent-space intrinsic geometry |
-| **Source** | `LSE` |
-| **Direction** | — |
-
-## Description
-
-Perturbation robustness score
-
----
-
-<small>Every method's latent embedding is scored against this metric across all
-200 benchmark datasets; see the [Metrics index](../) for the full set.</small>

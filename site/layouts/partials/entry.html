@@ -1,0 +1,2 @@
+{{- /* one line of the register */ -}}
+<li{{ if eq .modality "scATAC" }} class="is-atac"{{ end }} data-q="{{ lower (printf "%s %s %s %s %s %s %s" .id .GSE .modality .species (replace .tissue "_" " ") .source_name .geo_title) }}" data-o="{{ .species }}" data-t="{{ .tissue }}"><a href="{{ printf "datasets/%s/" (lower .id) | relURL }}">{{ .id }}</a><i class="o">{{ if ne .species "human" }}{{ .species }}{{ end }}</i><i class="t">{{ partial "fn/tissue-low.html" .tissue }}</i><b>{{ if gt .cell_count 0 }}{{ partial "fn/cells.html" .cell_count }}{{ else }}n. r.{{ end }}</b></li>

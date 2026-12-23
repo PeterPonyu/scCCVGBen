@@ -1,0 +1,2 @@
+{{- /* the first words of a description: without what follows a dash and without a closing bracket */ -}}
+{{- return (replaceRE `\s*\([^)]*\)$` "" (index (split . " — ") 0)) -}}

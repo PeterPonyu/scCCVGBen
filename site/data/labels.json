@@ -1,0 +1,36 @@
+{
+  "tissue": {
+    "balf": ["BALF", "bronchoalveolar lavage fluid"],
+    "bone_marrow": ["Bone marrow"],
+    "hnscc": ["HNSCC", "head and neck squamous cell carcinoma"],
+    "neuro": ["Neuro"],
+    "pbmc": ["PBMC", "peripheral blood mononuclear cells"],
+    "pdx": ["PDX", "patient-derived xenograft"],
+    "stem_cell": ["Stem cell"],
+    "tcell": ["T cell"]
+  },
+  "modality": { "scRNA": "RNA", "scATAC": "ATAC" },
+  "groups": {
+    "scCCVGBen_encoders": ["Encoders", "Graph encoder", "The encoder varies and the graph stays k-NN Euclidean."],
+    "graph_constructions": ["Graph constructions", "Graph construction", "The graph varies and the encoder stays GAT."],
+    "baselines": ["Baselines", "Baseline", "The method gives a latent embedding, which is scored with the same 20 metrics."]
+  },
+  "family": {
+    "attention": "Attention",
+    "message-pass": "Message passing",
+    "graph": "Cell graph",
+    "baseline": "Baseline"
+  },
+  "metrics": {
+    "clustering": ["Clustering", "How compact and how well separated the clusters of the latent space are."],
+    "dre": ["Two-dimensional view", "How well a UMAP or a t-SNE of the latent space keeps its neighbourhoods and distances."],
+    "lse": ["Shape of the latent space", "Read from the latent space itself, mostly from the eigenvalues of its covariance."]
+  },
+  "rules": {
+    "kNN_euclidean": "A cell is joined to its k nearest cells by straight-line distance, and to every cell that has it among its own k nearest.",
+    "kNN_cosine": "A cell is joined to the k cells that lie in the most similar direction, seen from the origin. How far out a cell lies plays no part.",
+    "snn": "Two cells are joined if their lists of k nearest cells have at least one cell in common. The more they share, the thicker the line.",
+    "mutual_knn": "Two cells are joined only if each is among the k nearest cells of the other. Cells at the rim can stay alone.",
+    "gaussian_threshold": "Two cells are joined if they are closer than 0.46 σ, the distance at which the weight falls to 0.9. Here σ is the median distance between cells."
+  }
+}

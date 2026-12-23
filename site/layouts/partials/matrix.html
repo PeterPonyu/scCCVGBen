@@ -1,0 +1,15 @@
+{{- /* encoders by graph constructions; a filled well is a version that was run. short: only the first part of the description; row, col: the record that is open */ -}}
+{{- $row := .row }}{{ $col := .col }}{{ $short := .short -}}
+{{- $graphs := site.Data.methods.graph_constructions -}}
+<div class="f-tablebox"><table class="a-matrix">
+<caption class="a-sr">Encoders by graph constructions. Yes means that this version of scCCVGBen was run.</caption>
+<thead><tr><th scope="col">Encoder</th>
+{{- range $graphs }}<th scope="col"{{ if eq .name $col }} class="is-here"{{ end }}><a href="{{ printf "methods/%s/" (partial "fn/slug.html" .name) | relURL }}" data-name>{{ replace .name "_" "_<wbr>" | safeHTML }}</a></th>{{ end }}</tr></thead>
+<tbody>
+{{- range $f := slice "attention" "message-pass" }}
+<tr class="a-fam"><th colspan="6" scope="colgroup">{{ index site.Data.labels.family $f }}</th></tr>
+{{- range where site.Data.methods.scCCVGBen_encoders "family" $f }}{{ $e := . }}
+<tr{{ if eq .name $row }} class="is-here"{{ end }}><th scope="row"><div><a href="{{ printf "methods/%s/" (partial "fn/slug.html" .name) | relURL }}" data-name>{{ .name }}</a> <span>{{ if $short }}{{ partial "fn/brief.html" .description }}{{ else }}{{ .description }}{{ end }}</span></div></th>
+{{- range $graphs }}{{ $run := or (eq .name "kNN_euclidean") (eq $e.name "GAT") }}<td class="{{ if $run }}is-run{{ end }}{{ if eq .name $col }} is-here{{ end }}"><i class="f-well{{ if not $run }} is-open{{ end }}"></i><span class="a-sr">{{ cond $run "yes" "no" }}</span></td>{{ end }}</tr>
+{{- end }}{{ end }}
+</tbody></table></div>

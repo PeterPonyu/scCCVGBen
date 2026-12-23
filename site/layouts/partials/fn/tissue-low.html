@@ -1,0 +1,3 @@
+{{- /* the name of a tissue inside a sentence: "bone marrow", but "PBMC" and "T cell" */ -}}
+{{- $n := partial "fn/tissue.html" . -}}
+{{- return (cond (gt (len (findRE `^[A-Z][a-z]` $n)) 0) (lower $n) $n) -}}

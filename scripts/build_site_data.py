@@ -6,11 +6,14 @@ Inputs:
   data/benchmark_summary.json      — aggregated counts + rules
 
 Outputs:
-  site/data/datasets.json          — array of 200 dataset objects (for DataTables)
-  site/data/methods.json           — 29 methods grouped by 3 categories
-  site/data/metrics.json           — curated 20 publication-display metrics
-  site/data/summary.json           — home-page headline stats + chart data
-  site/content/datasets/*.md       — one page per dataset (auto-generated)
+  site/data/datasets.json          — array of 200 data set records
+  site/data/methods.json           — 32 methods in 3 groups
+  site/data/metrics.json           — 20 metrics in 3 families
+  site/data/summary.json           — counts of the benchmark
+  site/static/*.json               — the same four files, for download
+  site/content/*/*.md              — one page per record (its address; the facts come from site/data)
+
+Both public sites read site/data: the atlas (site/, Hugo) and the cards (webapp/).
 
 Usage:
   python scripts/build_site_data.py
@@ -201,6 +204,10 @@ def _load_validation_counts() -> dict[str, int]:
     return counts
 
 
+# The benchmark table (data/benchmark_manifest.csv) stays as published. Where GEO names another species for a sample, the sites follow GEO.
+SPECIES_IN_GEO = {"GSM8948080": "mouse"}  # "human" in the table; GEO: Mus musculus, lung, CD4 T cells
+
+
 def build_datasets() -> list[dict]:
     """Load benchmark_manifest.csv and normalise into site-friendly JSON.
 
@@ -225,6 +232,7 @@ def build_datasets() -> list[dict]:
             modality.lower(), modality
         )
         species = _clean_value(r.get("species_corrected")) or _clean_value(r.get("species"), "unknown")
+        species = SPECIES_IN_GEO.get(gse, species)
         tissue = _clean_value(r.get("tissue"), "unknown")
         filename_key = _clean_value(r.get("filename_key"))
         try:
@@ -537,88 +545,36 @@ def build_summary(datasets: list[dict]) -> dict:
     }
 
 
-# ────────────────────── Per-dataset markdown pages ───────────────────────
+# ─────────────────────── Pages: one per record ───────────────────────────
+# A page file only gives the record its address and its place; the layouts in
+# site/layouts read the facts from site/data by the title.
 
-DATASET_PAGE_TEMPLATE = """---
+RECORD_PAGE = """---
 title: "{title}"
-type: docs
 weight: {weight}
-geekdocHidden: false
 ---
-
-# {display_title}
-
-| Field | Value |
-|-------|-------|
-| **Dataset ID** | `{public_id}` |
-| **GSE / GSM accession** | {gse_link} |
-| **Modality** | {modality} |
-| **Species** | {species} |
-| **Tissue** | {tissue} |
-| **Cell count** | {cell_count} |
-| **PubMed** | {pubmed_link} |
-| **Submission date** | {submission_date} |
-| **Source name (GEO)** | {source_name} |
-
-## GEO title
-
-> {geo_title}
-
-## Description (local manifest)
-
-{description}
-
----
-
-<small>Record assembled from the curated benchmark manifest and public GEO
-metadata. Internal identifiers and local paths are intentionally omitted from
-this public resource.</small>
 """
 
 
-def write_dataset_pages(datasets: list[dict]) -> int:
-    ds_dir = CONTENT_OUT / "datasets"
-    ds_dir.mkdir(parents=True, exist_ok=True)
-    # Clean previous per-dataset pages (keep _index.md)
-    for p in ds_dir.glob("*.md"):
+def _write_pages(section: str, pages: list[tuple[str, str]]) -> int:
+    """Write (file name, title) pairs as the pages of one section, keeping its _index.md."""
+    out_dir = CONTENT_OUT / section
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for p in out_dir.glob("*.md"):
         if p.name != "_index.md":
             p.unlink()
-
-    written = 0
-    for i, d in enumerate(datasets):
-        # Use public-safe id only (typically the GSE accession). Internal
-        # ``filename_key`` is intentionally not present in the sanitized
-        # ``datasets`` records produced by ``build_datasets``.
-        public_id = d.get("id") or d.get("GSE")
-        if not public_id:
-            continue
-        accession = d.get("GSE") or "—"
-        geo_url = d.get("geo_url") or _accession_url(accession)
-        gse_link = f"[{accession}]({geo_url})" if geo_url else accession
-        # A record can list several PubMed numbers ("30206190; 39014482"): one link each.
-        pubmed_link = ", ".join(
-            f"[PMID:{p}](https://pubmed.ncbi.nlm.nih.gov/{p}/)"
-            for p in re.findall(r"\d+", str(d.get("pubmed_id") or ""))
-        ) or "—"
-        page = DATASET_PAGE_TEMPLATE.format(
-            title=public_id,
-            display_title=public_id,
-            weight=100 + i,
-            public_id=public_id,
-            gse_link=gse_link,
-            modality=d.get("modality", ""),
-            species=d.get("species", "unknown"),
-            tissue=d.get("tissue", "unknown"),
-            cell_count=f"{int(d['cell_count']):,}" if d.get("cell_count") else "not reported",
-            pubmed_link=pubmed_link,
-            submission_date=d.get("submission_date", "—") or "—",
-            source_name=d.get("source_name", "—") or "—",
-            geo_title=d.get("geo_title", "(no online title recorded)") or "(no online title)",
-            description=d.get("description", "(no description)") or "(no description)",
+    for i, (stem, title) in enumerate(pages):
+        (out_dir / f"{stem}.md").write_text(
+            RECORD_PAGE.format(title=title, weight=100 + i), encoding="utf-8"
         )
-        (ds_dir / f"{_slugify_filename(public_id)}.md").write_text(page, encoding="utf-8")
-        written += 1
-    return written
+    return len(pages)
+
+
+def write_dataset_pages(datasets: list[dict]) -> int:
+    # Public id only (typically the GSE accession); ``filename_key`` is not
+    # present in the records produced by ``build_datasets``.
+    ids = [d.get("id") or d.get("GSE") for d in datasets]
+    return _write_pages("datasets", [(_slugify_filename(i), i) for i in ids if i])
 
 
 def _accession_url(accession: str) -> str:
@@ -638,143 +594,12 @@ def _slug_lower(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
-# ─────────────────── Method + Metric detail pages ─────────────────────
-
-METHOD_PAGE = """---
-title: "{name}"
-type: docs
-weight: {weight}
-geekdocHidden: false
----
-
-# {name}
-
-| Field | Value |
-|-------|-------|
-| **Family** | {family} |
-| **Group** | {group_name} |
-
-## Description
-
-{description}
-
-{extra}
-
----
-
-<small>scCCVGBen benchmark tests each method against the same 200 public dataset
-records and curated 20 publication-display metrics; see the [Methods index](../)
-for the full set.</small>
-"""
-
-METHOD_EXTRA = {
-    "scCCVGBen_encoders": (
-        "## Role in scCCVGBen\n\n"
-        "Axis A (encoder-variation) sweep: scCCVGBen trains a latent representation\n"
-        "with this message-passing / attention module while holding the graph fixed\n"
-        "to k-NN Euclidean. Benchmark naming for sweep rows: `scCCVGBen_{name}`.\n"
-    ),
-    "graph_constructions": (
-        "## Role in scCCVGBen\n\n"
-        "Axis B (graph-construction sweep): scCCVGBen encoder is fixed to GAT while\n"
-        "this graph builder constructs the cell-cell neighbourhood fed to the\n"
-        "encoder. Benchmark naming: `scCCVGBen_GAT_{name}`.\n"
-    ),
-    "baselines": (
-        "## Role in scCCVGBen\n\n"
-        "Axis C (baseline comparison): this method produces a latent embedding\n"
-        "evaluated with the same curated 20 publication-display metrics as scCCVGBen. Benchmark naming: `{name}`\n"
-        "(row label is the method name itself, with no scCCVGBen prefix).\n"
-    ),
-}
-
-GROUP_DISPLAY = {
-    "scCCVGBen_encoders":  "scCCVGBen graph encoder",
-    "graph_constructions": "Graph construction method",
-    "baselines":           "Dimensionality-reduction baseline",
-}
-
-
 def write_method_pages(methods: dict) -> int:
-    out_dir = CONTENT_OUT / "methods"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    for p in out_dir.glob("*.md"):
-        if p.name != "_index.md":
-            p.unlink()
-    written = 0
-    for group_key, items in methods.items():
-        gname = GROUP_DISPLAY.get(group_key, group_key)
-        extra_tpl = METHOD_EXTRA.get(group_key, "")
-        for i, m in enumerate(items):
-            name = m["name"]
-            extra = extra_tpl.format(name=name)
-            page = METHOD_PAGE.format(
-                name=name,
-                weight=100 + written,
-                family=m.get("family", "—"),
-                group_name=gname,
-                description=m.get("description", ""),
-                extra=extra,
-            )
-            (out_dir / f"{_slug_lower(name)}.md").write_text(page, encoding="utf-8")
-            written += 1
-    return written
-
-
-METRIC_PAGE = """---
-title: "{name}"
-type: docs
-weight: {weight}
-geekdocHidden: false
----
-
-# {name}
-
-| Field | Value |
-|-------|-------|
-| **Group** | {group_name} |
-| **Source** | `{source}` |
-| **Direction** | {note} |
-
-## Description
-
-{description}
-
----
-
-<small>Every method's latent embedding is scored against this metric across all
-200 benchmark datasets; see the [Metrics index](../) for the full set.</small>
-"""
-
-METRIC_GROUP_DISPLAY = {
-    "clustering": "Clustering quality",
-    "dre":        "Dimensionality-reduction evaluation (UMAP + tSNE)",
-    "lse":        "Latent-space intrinsic geometry",
-}
+    return _write_pages("methods", [(_slug_lower(m["name"]), m["name"]) for items in methods.values() for m in items])
 
 
 def write_metric_pages(metrics: dict) -> int:
-    out_dir = CONTENT_OUT / "metrics"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    for p in out_dir.glob("*.md"):
-        if p.name != "_index.md":
-            p.unlink()
-    written = 0
-    for group_key, items in metrics.items():
-        gname = METRIC_GROUP_DISPLAY.get(group_key, group_key)
-        for m in items:
-            name = m["name"]
-            page = METRIC_PAGE.format(
-                name=name,
-                weight=100 + written,
-                group_name=gname,
-                description=m.get("description", ""),
-                source=m.get("source", ""),
-                note=m.get("note", "—"),
-            )
-            (out_dir / f"{_slug_lower(name)}.md").write_text(page, encoding="utf-8")
-            written += 1
-    return written
+    return _write_pages("metrics", [(_slug_lower(m["name"]), m["name"]) for items in metrics.values() for m in items])
 
 
 # ───────────────────────────────── Main ──────────────────────────────────

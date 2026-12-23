@@ -1,0 +1,18 @@
+{{- /* title and description of a page, for the head */ -}}
+{{- $title := .Title -}}{{- $text := default site.Params.description .Description -}}
+{{- if .IsHome }}{{ $title = "scCCVGBen atlas: 200 single-cell data sets, 5 graphs, 14 encoders" }}{{ end -}}
+{{- if .IsPage -}}
+  {{- if eq .Section "datasets" -}}
+    {{- $d := index (where site.Data.datasets "id" .Title) 0 -}}
+    {{- $sample := partial "fn/sample.html" $d -}}
+    {{- $kind := printf "%s, %s, %s" (humanize $sample) $d.modality (cond (gt $d.cell_count 0) (printf "%s cells" (partial "fn/cells.html" $d.cell_count)) "number of cells not reported") -}}
+    {{- $text = truncate 156 (printf "%s. %s" $kind (default "A data set of the scCCVGBen benchmark, with its accession and its neighbours in the atlas." $d.geo_title)) -}}
+    {{- $title = printf "%s, %s" .Title $sample -}}
+  {{- else if eq .Section "methods" -}}
+    {{- range $g, $list := site.Data.methods }}{{ range where $list "name" $.Title }}{{ $text = truncate 156 (printf "%s in the scCCVGBen benchmark. %s" (index (index site.Data.labels.groups $g) 1) .description) }}{{ end }}{{ end -}}
+  {{- else if eq .Section "metrics" -}}
+    {{- range $g, $list := site.Data.metrics }}{{ range where $list "name" $.Title }}{{ $text = truncate 156 (printf "Metric of the scCCVGBen benchmark. %s. %s" .description (index (index site.Data.labels.metrics $g) 1)) }}{{ end }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not .IsHome }}{{ $title = printf "%s · scCCVGBen atlas" $title }}{{ end -}}
+{{- return (dict "title" $title "text" $text) -}}

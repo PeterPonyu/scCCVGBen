@@ -1,13 +1,6 @@
 ---
-title: "Datasets"
-type: docs
+title: "Data sets"
+description: "The 200 data sets of the scCCVGBen benchmark by tissue: 100 scRNA-seq and 100 scATAC-seq, with title, source, organism, number of cells and GEO record."
 weight: 20
+aliases: ["/tags/", "/categories/"]
 ---
-
-# Datasets
-
-The benchmark manifest contains 200 single-cell datasets: 100 scRNA-seq and
-100 scATAC-seq entries. The metadata come from GEO and ENA. Six scATAC-seq
-records have no public accession; they keep a neutral identifier.
-
-{{< dataset-table >}}

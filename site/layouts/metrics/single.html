@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{- $name := .Title }}{{ $l := site.Data.labels.metrics -}}
+{{- $group := "" }}{{ $m := dict }}{{ $all := slice -}}
+{{- range $g := slice "clustering" "dre" "lse" }}{{ range index site.Data.metrics $g }}{{ $all = $all | append .name }}{{ if eq .name $name }}{{ $group = $g }}{{ $m = . }}{{ end }}{{ end }}{{ end -}}
+{{- $twin := "" }}{{ if strings.HasSuffix $name "_umap" }}{{ $twin = replace $name "_umap" "_tsne" }}{{ else if strings.HasSuffix $name "_tsne" }}{{ $twin = replace $name "_tsne" "_umap" }}{{ end -}}
+<div class="f-wrap a-rec" data-kind="metrics">
+  <nav class="a-path" aria-label="Place in the atlas"><a href="{{ "metrics/" | relURL }}">Metrics</a><span aria-hidden="true">/</span><a href="{{ printf "metrics/#%s" $group | relURL }}">{{ index (index $l $group) 0 }}</a></nav>
+  <div class="f-two">
+    <div><h1>{{ replace $name "_" "_<wbr>" | safeHTML }}</h1>
+      <p class="f-lead">{{ $m.description }}</p>
+      <div class="f-row"><a class="f-btn is-quiet" href="{{ site.Params.CiteSite }}metrics/{{ $name }}/">Open its card</a></div></div>
+    <dl class="f-facts">
+      <div class="is-2"><dt>Family</dt><dd>{{ index (index $l $group) 0 }}</dd></div>
+      {{- with $m.note }}<div class="is-2"><dt>Direction</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{- with $twin }}<div class="is-2"><dt>The same for {{ cond (strings.HasSuffix . "_umap") "UMAP" "t-SNE" }}</dt><dd><a href="{{ printf "metrics/%s/" (partial "fn/slug.html" .) | relURL }}">{{ replace . "_" "_<wbr>" | safeHTML }}</a></dd></div>{{ end }}
+      <div class="a-wide"><dt>Computed by</dt><dd class="f-mono">{{ replace (replace $m.source "." ".<wbr>") "_" "_<wbr>" | safeHTML }}</dd></div>
+      <div class="a-wide"><dt>What the family measures</dt><dd class="a-thin">{{ index (index $l $group) 1 }}</dd></div>
+    </dl>
+  </div>
+  <section class="a-near"><h2>The other metrics of this family</h2>
+    <ul class="a-list is-wide is-long">
+    {{- range where (index site.Data.metrics $group) "name" "ne" $name }}<li><a href="{{ printf "metrics/%s/" (partial "fn/slug.html" .name) | relURL }}">{{ replace .name "_" "_<wbr>" | safeHTML }}</a><span>{{ .description }}</span></li>{{ end }}
+    </ul></section>
+  {{ partial "turn.html" (dict "list" $all "name" $name "section" "metrics" "word" "metric") }}
+</div>
+{{ end }}

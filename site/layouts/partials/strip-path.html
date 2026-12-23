@@ -1,0 +1,3 @@
+{{- /* ticks at the numbers of cells of one assay (.kind), from .y to .y + 19 */ -}}
+{{- $lo := math.Log 500 }}{{ $w := sub (math.Log 1000000) $lo }}{{ $y := .y -}}
+{{- range where (where site.Data.datasets "modality" .kind) "cell_count" "gt" 0 }}M{{ printf "%.1f" (mul 1000 (div (sub (math.Log .cell_count) $lo) $w)) }} {{ $y }}v19{{ end -}}

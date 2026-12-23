@@ -7,8 +7,8 @@
     "scATAC": 100
   },
   "species": {
-    "human": 133,
-    "mouse": 60,
+    "human": 132,
+    "mouse": 61,
     "zebrafish": 5,
     "rat": 1,
     "pig": 1
@@ -29,7 +29,7 @@
     {
       "species": "human",
       "modality": "scATAC",
-      "count": 54
+      "count": 53
     },
     {
       "species": "human",
@@ -39,7 +39,7 @@
     {
       "species": "mouse",
       "modality": "scATAC",
-      "count": 41
+      "count": 42
     },
     {
       "species": "mouse",

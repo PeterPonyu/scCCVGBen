@@ -1,23 +1,4 @@
 ---
 title: "overall_quality_umap"
-type: docs
 weight: 107
-geekdocHidden: false
 ---
-
-# overall_quality_umap
-
-| Field | Value |
-|-------|-------|
-| **Group** | Dimensionality-reduction evaluation (UMAP + tSNE) |
-| **Source** | `DRE` |
-| **Direction** | — |
-
-## Description
-
-Weighted composite of Q_local + Q_global
-
----
-
-<small>Every method's latent embedding is scored against this metric across all
-200 benchmark datasets; see the [Metrics index](../) for the full set.</small>

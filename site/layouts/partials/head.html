@@ -1,0 +1,26 @@
+{{- $a := partial "fn/about.html" . -}}
+<meta charset="utf-8">
+<script src="{{ "kit/theme.js" | relURL }}"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ $a.title }}</title>
+<meta name="description" content="{{ $a.text }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="scCCVGBen atlas">
+<meta property="og:title" content="{{ $a.title }}">
+<meta property="og:description" content="{{ $a.text }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ "og.png" | absURL }}">
+<meta property="og:image:alt" content="The same 60 cells joined by five different rules">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1116" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{{ "mark.svg" | relURL }}" type="image/svg+xml">
+<link rel="preload" href="{{ "kit/fonts/atkinson-hyperlegible-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "kit/fonts/atkinson-hyperlegible-latin-700-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ "kit/family.css" | relURL }}">
+<link rel="stylesheet" href="{{ "atlas.css" | relURL }}">
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="scCCVGBen atlas">
+{{- end }}
+<script src="/assets/chain/chain.js" defer></script>

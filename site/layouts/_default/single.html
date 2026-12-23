@@ -1,0 +1,6 @@
+{{ define "main" }}
+<div class="f-wrap" data-kind="code">
+  <div class="f-head-block"><h1>{{ with .Params.heading }}{{ . }}{{ else }}{{ .Title }}{{ end }}</h1>{{ with .Params.lead }}<p class="f-lead">{{ . | markdownify }}</p>{{ end }}</div>
+  <div class="a-prose">{{ .Content }}</div>
+</div>
+{{ end }}

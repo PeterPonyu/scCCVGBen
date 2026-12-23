@@ -1,0 +1,13 @@
+{{- /* where the number of cells of a record lies among all reported numbers; 500 to 1 million on a log scale */ -}}
+{{- $all := where site.Data.datasets "cell_count" "gt" 0 -}}
+{{- $lo := math.Log 500 }}{{ $w := sub (math.Log 1000000) $lo -}}
+<section class="a-near"><h2>Number of cells</h2><div class="a-side">
+{{- if gt .cell_count 0 }}{{ $more := len (where $all "cell_count" "gt" .cell_count) }}
+<p>{{ partial "fn/cells.html" .cell_count }} cells. {{ if eq $more 0 }}No data set of the benchmark has more.{{ else }}{{ $more }} of the {{ len $all }} data sets with a reported number {{ cond (eq $more 1) "has" "have" }} more.{{ end }}</p>
+{{- else }}<p>Not reported for this data set. The strip shows the {{ len $all }} data sets that have a number.</p>{{ end }}
+<p class="a-key"><span><i class="f-well"></i>RNA above</span><span data-kind="simulated"><i class="f-well is-square"></i>ATAC below</span></p></div>
+<div class="a-strip" aria-hidden="true">
+  <svg viewBox="0 0 1000 40" preserveAspectRatio="none"><path d="{{ partialCached "strip-path.html" (dict "kind" "scRNA" "y" 0) "rna" }}"/><path class="is-atac" d="{{ partialCached "strip-path.html" (dict "kind" "scATAC" "y" 21) "atac" }}"/></svg>
+  {{- if gt .cell_count 0 }}<b style="left:{{ printf "%.2f" (mul 100 (div (sub (math.Log .cell_count) $lo) $w)) }}%"></b>{{ end }}
+  {{- range slice 1000 10000 100000 1000000 }}<span style="left:{{ printf "%.2f" (mul 100 (div (sub (math.Log .) $lo) $w)) }}%">{{ lang.FormatNumberCustom 0 . }}</span>{{ end }}
+</div></section>

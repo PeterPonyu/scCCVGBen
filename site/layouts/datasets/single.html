@@ -1,0 +1,54 @@
+{{ define "main" }}
+{{- $d := index (where site.Data.datasets "id" .Title) 0 -}}
+{{- $tissue := partial "fn/tissue.html" $d.tissue -}}
+{{- $atac := eq $d.modality "scATAC" -}}
+{{- $order := partialCached "fn/order.html" "all" -}}
+<div class="f-wrap a-rec" data-kind="data">
+  <nav class="a-path" aria-label="Place in the atlas"><a href="{{ "datasets/" | relURL }}">Data sets</a><span aria-hidden="true">/</span><a href="{{ printf "datasets/#%s" $d.tissue | relURL }}">{{ $tissue }}</a></nav>
+  <div class="f-two">
+    <div>
+      <h1><span{{ if $atac }} data-kind="simulated"{{ end }}><i class="f-well{{ if $atac }} is-square{{ end }}"></i></span>{{ .Title }}</h1>
+      <p class="f-lead">{{ default "No online title recorded" $d.geo_title }}</p>
+      <div class="f-row">
+        {{- with $d.geo_url }}<a class="f-btn" href="{{ . }}">Open in {{ cond (in . "ebi.ac.uk") "ENA" "GEO" }}</a>{{ end }}
+        <a class="f-btn is-quiet" href="{{ site.Params.CiteSite }}datasets/{{ $d.id }}/">Open its card</a>
+      </div>
+    </div>
+    <dl class="f-facts">
+      <div><dt>Accession</dt><dd>{{ $d.GSE }}</dd></div>
+      <div><dt>Assay</dt><dd>{{ $d.modality }}-seq</dd></div>
+      <div><dt>Organism</dt><dd>{{ humanize $d.species }}</dd></div>
+      <div><dt>Tissue</dt><dd>{{ $tissue }}{{ with index site.Data.labels.tissue $d.tissue }}{{ if gt (len .) 1 }}, <span class="a-thin">{{ index . 1 }}</span>{{ end }}{{ end }}</dd></div>
+      <div><dt>Cells</dt><dd class="f-num">{{ humanize (partial "fn/cells.html" $d.cell_count) }}</dd></div>
+      <div><dt>Submitted</dt><dd class="f-num">{{ default "–" $d.submission_date }}</dd></div>
+      <div class="is-2"><dt>PubMed</dt><dd class="f-num">{{ range $i, $p := findRE `\d+` $d.pubmed_id }}{{ if $i }}, {{ end }}<a href="https://pubmed.ncbi.nlm.nih.gov/{{ $p }}/">{{ $p }}</a>{{ else }}–{{ end }}</dd></div>
+      <div class="a-wide"><dt>Source name in GEO</dt><dd class="a-thin">{{ default "–" $d.source_name }}</dd></div>
+      {{- if ne $d.description $d.geo_title }}
+      <div class="a-wide"><dt>Note in the benchmark list</dt><dd class="a-thin">{{ $d.description }}</dd></div>
+      {{- end }}
+    </dl>
+  </div>
+
+  {{ partial "strip.html" $d }}
+
+  {{ $same := sort (where (where site.Data.datasets "tissue" $d.tissue) "id" "ne" $d.id) "cell_count" "desc" }}
+  {{ with $same }}<section class="a-near"><h2>{{ if in (slice "other" "unknown") $d.tissue }}Also filed under “{{ $d.tissue }}”{{ else }}Same tissue: {{ partial "fn/tissue-low.html" $d.tissue }}{{ end }}</h2>
+  <ul class="a-lines" data-by="tissue">{{ range . }}{{ partial "entry.html" . }}{{ end }}</ul></section>{{ end }}
+
+  {{ $org := where (where site.Data.datasets "species" $d.species) "id" "ne" $d.id }}
+  {{- $total := len $org -}}
+  {{- if gt $total 0 -}}
+    {{- $show := $org -}}
+    {{- if gt $total 12 -}}
+      {{- $rank := slice -}}
+      {{- range $org }}{{ $gap := sub .cell_count $d.cell_count }}{{ if lt $gap 0 }}{{ $gap = sub 0 $gap }}{{ end }}{{ $rank = $rank | append (merge . (dict "gap" (add $gap (cond (eq .modality $d.modality) 0 100000000)))) }}{{ end -}}
+      {{- $show = sort (first 12 (sort $rank "gap")) "cell_count" "desc" -}}
+    {{- end }}
+  <section class="a-near"><h2>Same organism: {{ $d.species }}</h2>
+  {{ if gt $total 12 }}<p>The 12 {{ $d.species }} {{ index site.Data.labels.modality $d.modality }} data sets closest in number of cells, of {{ add $total 1 }} {{ $d.species }} records.</p>{{ end }}
+  <ul class="a-lines" data-by="organism">{{ range $show }}{{ partial "entry.html" . }}{{ end }}</ul></section>
+  {{- end }}
+
+  {{ partial "turn.html" (dict "list" $order "name" $d.id "section" "datasets" "word" "record") }}
+</div>
+{{ end }}

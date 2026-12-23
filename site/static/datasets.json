@@ -3216,7 +3216,7 @@
     "id": "GSM8948080",
     "GSE": "GSM8948080",
     "modality": "scATAC",
-    "species": "human",
+    "species": "mouse",
     "tissue": "unknown",
     "cell_count": 0,
     "category": "unknown",

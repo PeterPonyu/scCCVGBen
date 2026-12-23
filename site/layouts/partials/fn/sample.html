@@ -1,0 +1,3 @@
+{{- /* organism and tissue inside a sentence: "human retina", but "human, tissue unknown" and "human, other tissue" */ -}}
+{{- $t := index (dict "unknown" ", tissue unknown" "other" ", other tissue") .tissue -}}
+{{- return (printf "%s%s" .species (default (printf " %s" (partial "fn/tissue-low.html" .tissue)) $t)) -}}

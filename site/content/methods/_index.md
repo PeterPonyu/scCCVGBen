@@ -1,12 +1,5 @@
 ---
 title: "Methods"
-type: docs
+description: "The 32 methods of the scCCVGBen benchmark: 14 graph encoders, 5 ways to build the cell graph and 13 baselines, with what was run and under which name."
 weight: 30
 ---
-
-# Methods
-
-Every method compared in scCCVGBen falls into one of three categories. The
-full list below is generated from the public methods metadata artifact.
-
-{{< methods-list >}}

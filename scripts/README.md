@@ -13,7 +13,15 @@ For the full execution sequence see `LAUNCH_BENCHMARK.md`.
 | `fetch_geo_scrna.py` | **Skeleton** — CLI for downloading 45 new scRNA h5ad files from GEO/ENA. Real download logic is a TODO; dry-run mode prints candidate list. |
 | `select_scatac_drops.py` | Picks 15 scATAC datasets to drop (lowest cell count + duplicate tissue), writes `data/dropped_scatac_v2.csv`. |
 | `build_datasets_csv.py` | Two modes: `--scan-host` walks host dirs and writes source maps; `--build-canonical` builds `scccvgben/data/datasets.csv`. |
-| `build_datasets_json.py` | Converts `datasets.csv` → `site/data/datasets.json` for Hugo. |
+| `build_datasets_json.py` | Older converter of `datasets.csv` with other columns. The sites use the output of `build_site_data.py`; write this one to another file with `--out`. |
+
+## Web sites
+
+| Script | Purpose |
+|---|---|
+| `build_site_data.py` | Writes the data files and the record pages of the atlas (`site/`). The cards (`webapp/`) read the same data files. |
+| `check_webapp_metadata.mjs` | Run by `npm run check:metadata` in `webapp/` after a build: the head of the start page, one page and one sitemap line per record, no private addresses. |
+| `make_figure_supp_nextjs.py` | Photographs two pages of the built cards site for the manuscript: `figures/fig_supp_nextjs` and `figures/fig_online_resource_integration`. |
 
 ## Preprocessing
 

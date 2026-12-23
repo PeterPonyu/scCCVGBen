@@ -13,7 +13,7 @@ The repository carries:
 - the method and metric registries,
 - the Python package used to regenerate the benchmark,
 - the Hugo source for the public site,
-- the Next.js companion explorer (`webapp/`).
+- the source of the cards site (`webapp/`), an overview of the same records.
 
 ## Install
 
@@ -35,7 +35,7 @@ per `(dataset, method)` row.
 - `data/` — dataset metadata CSVs
 - `figures/` — generated figures (raw screenshots in `figures/site_shots/` stay local)
 - `site/` — Hugo source for the public site
-- `webapp/` — Next.js benchmark explorer
+- `webapp/` — source of the cards site
 - `tests/` — smoke tests
 
 ## Figures
@@ -47,7 +47,7 @@ per `(dataset, method)` row.
 ## Sites
 
 - Hugo public site: <https://peterponyu.github.io/scCCVGBen/>
-- Next.js companion explorer: <https://peterponyu.github.io/scccvgben-next/>
+- Cards site: <https://peterponyu.github.io/scccvgben-next/>
 
 ## Citation
 

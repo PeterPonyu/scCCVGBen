@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render publication figures from the polished Next.js static export.
+"""Render publication figures from the static export of the cards site (webapp/out).
 
 Outputs:
   figures/fig_supp_nextjs.{png,pdf}
@@ -9,7 +9,10 @@ Outputs:
 
 The script captures browser-rendered routes instead of stitching LaTeX panels.
 When the export is built for a GitHub Pages project path, pass the same
-``--base-path`` used by Next.js (for example ``/scccvgben-next``).
+``--base-path`` as in the build (for example ``/scccvgben-next``).
+
+The counts of studies on the other sites are left out of the second picture:
+they come from the index on the homepage, which the local server does not have.
 """
 from __future__ import annotations
 
@@ -40,7 +43,7 @@ ROUTES = {
     # determine the final printed size.
     "fig_supp_nextjs": {
         "route": "/supplementary-figure/",
-        "window": "1100,2050",
+        "window": "1100,1720",
     },
     "fig_online_resource_integration": {
         "route": "/resource-integration/",
@@ -146,7 +149,7 @@ def _dimension_policy_line(stem: str, png: Path) -> str:
 
 def render_figures(web_out: Path, out_dir: Path, base_path: str = "") -> list[Path]:
     if not (web_out / "index.html").exists():
-        raise FileNotFoundError(f"Next.js export not found at {web_out}; run `npm run build` in webapp first")
+        raise FileNotFoundError(f"Static export not found at {web_out}; run `npm run build` in webapp first")
     out_dir.mkdir(parents=True, exist_ok=True)
     base_path = _normalize_base_path(base_path)
     httpd, port = _serve(web_out, base_path)
@@ -170,7 +173,7 @@ def render_figures(web_out: Path, out_dir: Path, base_path: str = "") -> list[Pa
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--web-out", type=Path, default=WEB_OUT, help="Static Next.js export directory")
+    parser.add_argument("--web-out", type=Path, default=WEB_OUT, help="Static export directory")
     parser.add_argument("--out-dir", type=Path, default=FIGURES, help="Figure output directory")
     parser.add_argument(
         "--base-path",

@@ -45,7 +45,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
         with:
-          submodules: recursive
           fetch-depth: 0
 
       - name: Setup Pages
@@ -60,6 +59,17 @@ jobs:
         run: |
           hugo --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+      - name: Get the earlier version of the site (December 2026)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          ref: earlier-site
+          path: earlier-site
+          persist-credentials: false
+
+      # Without the Arial files: the font is not free, and no page of the earlier version uses them.
+      - name: Put it under earlier/
+        run: rm -rf earlier-site/.git earlier-site/fonts/Arial*.ttf && mv earlier-site site/public/earlier
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa  # v3

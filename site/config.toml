@@ -1,16 +1,23 @@
 baseURL = "https://peterponyu.github.io/scCCVGBen/"
-languageCode = "en-us"
-title = "scCCVGBen — Benchmark Atlas"
-theme = "hugo-book"
+languageCode = "en"
+title = "scCCVGBen atlas"
+# There are no tags or categories; their old addresses forward to the data sets (aliases in content/datasets/_index.md).
+disableKinds = ["taxonomy", "term"]
 
 [params]
-  description = "Multi-encoder, multi-graph, baseline benchmark for scCCVGBen on 200 scRNA+scATAC datasets"
-  BookSearch = true
-  BookToC = true
-  SccFontScaleDefault = "xlarge"
+  description = "Atlas of the scCCVGBen benchmark: 200 single-cell data sets, 14 graph encoders, 5 graph constructions, 13 baselines and 20 metrics, with a page for each."
   CiteDOI = "https://doi.org/10.3389/fgene.2026.1822168"
   CiteCode = "https://github.com/PeterPonyu/scCCVGBen"
   CiteSite = "https://peterponyu.github.io/scccvgben-next/"
   SeriesHomepage = "https://peterponyu.github.io/"
   SeriesSCPortal = "https://peterponyu.github.io/scportal/"
   SeriesAutoSelect = "https://peterponyu.github.io/scportal/autoselect/"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+# static/fonts holds the Arial files that the figure scripts use (scccvgben/figures/fonts.py). Arial is not a free font, so the site does not publish it.
+[[module.mounts]]
+  source = "static"
+  target = "static"
+  excludeFiles = ["fonts", "fonts/*"]
