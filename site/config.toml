@@ -15,9 +15,3 @@ disableKinds = ["taxonomy", "term"]
 
 [markup.goldmark.renderer]
   unsafe = true
-
-# static/fonts holds the Arial files that the figure scripts use (scccvgben/figures/fonts.py). Arial is not a free font, so the site does not publish it.
-[[module.mounts]]
-  source = "static"
-  target = "static"
-  excludeFiles = ["fonts", "fonts/*"]

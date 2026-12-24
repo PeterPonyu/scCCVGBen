@@ -21,7 +21,7 @@ from textwrap import wrap
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from scccvgben.figures.fonts import arial_font_path
+from scccvgben.figures.fonts import figure_font_path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SHOTS = ROOT / "figures" / "site_shots"
@@ -84,20 +84,8 @@ PANELS = [
 
 
 def _font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    arial = arial_font_path(bold=bold)
-    if arial is not None:
-        return ImageFont.truetype(str(arial), size=size)
-    names = [
-        "/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf" if bold else
-        "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-    ]
-    for name in names:
-        path = Path(name)
-        if path.exists():
-            return ImageFont.truetype(str(path), size=size)
-    return ImageFont.load_default()
+    path = figure_font_path(bold=bold)
+    return ImageFont.truetype(str(path), size=size) if path else ImageFont.load_default()
 
 
 def _load(shots_dir: Path, name: str) -> Image.Image:

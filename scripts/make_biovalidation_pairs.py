@@ -72,7 +72,7 @@ from scccvgben.biovalidation.visualize.case_style import (  # noqa: E402
     case_accent as _case_accent,
     case_cmap as _case_cmap,
 )
-from scccvgben.figures.fonts import arial_font_path  # noqa: E402
+from scccvgben.figures.fonts import figure_font_path  # noqa: E402
 
 log = logging.getLogger(__name__)
 
@@ -103,24 +103,9 @@ MANUSCRIPT_SOURCE = REPO_ROOT / "manuscript" / "scccvgben" / "sn-article.tex"
 
 
 def _font(name: str, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    """Load the local Arial family with robust fallbacks."""
-    preferred = arial_font_path(
-        bold="Bold" in name,
-        italic="Italic" in name,
-    )
-    candidates = [
-        preferred,
-        REPO_ROOT / "site" / "public" / "fonts" / name,
-        REPO_ROOT / "site" / "static" / "fonts" / name,
-        REPO_ROOT / "site" / "static" / "fonts" / f"{name}.broken_archive",
-    ]
-    for path in candidates:
-        if path and path.exists():
-            try:
-                return ImageFont.truetype(str(path), size=size)
-            except OSError:
-                continue
-    return ImageFont.load_default()
+    """Load Arial, or the closest free font, for a face such as ``Arial-Bold.ttf``."""
+    path = figure_font_path(bold="Bold" in name, italic="Italic" in name)
+    return ImageFont.truetype(str(path), size=size) if path else ImageFont.load_default()
 
 
 FONT = _font("Arial.ttf", 30)

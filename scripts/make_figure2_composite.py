@@ -27,7 +27,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from scccvgben.figures.fonts import arial_font_path  # noqa: E402
+from scccvgben.figures.fonts import figure_font_path  # noqa: E402
 
 log = logging.getLogger(__name__)
 
@@ -38,19 +38,8 @@ PAD = 10
 
 
 def _font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    arial = arial_font_path(bold=bold)
-    if arial is not None:
-        return ImageFont.truetype(str(arial), size=size)
-    fallbacks = [
-        "/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf" if bold else
-        "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-    ]
-    for path in fallbacks:
-        if Path(path).exists():
-            return ImageFont.truetype(path, size=size)
-    return ImageFont.load_default()
+    path = figure_font_path(bold=bold)
+    return ImageFont.truetype(str(path), size=size) if path else ImageFont.load_default()
 
 
 def _scale_to_width(img: Image.Image, target_w: int) -> Image.Image:
