@@ -51,6 +51,7 @@ per `(dataset, method)` row.
 - **Figure 1 — site and benchmark overview.** Render with `scripts/make_figure1_site.py`.
 - **Figure 2 — model architecture and benchmark axes.** Render with `scripts/make_figure2_model_architecture.py`.
 - Generated figure binaries are not committed.
+- The figures use Arial if it is installed or if `SCCCVGBEN_FONT_DIR` names a folder that holds it, otherwise Liberation Sans or DejaVu Sans. Arial is not a free font and is not part of this repository.
 
 ## Sites
 

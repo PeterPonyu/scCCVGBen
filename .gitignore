@@ -32,6 +32,9 @@ figures/fig_axis*.png
 figures/fig_axis*.pdf
 site/static/images/fig*.png
 
+# Your own Arial files (not a free font, so not part of this repository)
+/fonts/
+
 # Site build artifacts
 site/public/
 site/resources/

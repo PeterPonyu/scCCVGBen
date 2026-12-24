@@ -32,7 +32,12 @@ from .metrics import (
     short_method_name,
     write_metric_audit,
 )
-from .fonts import arial_font_path, arial_font_paths, register_arial_with_matplotlib
+from .fonts import (
+    arial_font_path,
+    arial_font_paths,
+    figure_font_path,
+    register_arial_with_matplotlib,
+)
 from .style import (
     METHOD_COLORS,
     apply_publication_rcparams,
@@ -63,6 +68,7 @@ __all__ = [
     "create_metric_grid_figure",
     "create_publication_figure",
     "dataset_key_from_result_stem",
+    "figure_font_path",
     "filter_to_manifest",
     "melt_reconciled",
     "preliminary_path",

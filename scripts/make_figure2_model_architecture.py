@@ -63,7 +63,7 @@ LSE_METRICS = ["MD", "SDR", "PR", "AS", "TD", "NR", "Overall"]
 plt.rcParams.update({
     "pdf.fonttype": 42,
     "ps.fonttype": 42,
-    "font.family": "Arial",
+    "font.family": "sans-serif",
     "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans"],
     "savefig.bbox": "tight",
     "savefig.dpi": 300,

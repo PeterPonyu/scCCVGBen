@@ -127,7 +127,7 @@ PUBLICATION_RCPARAMS: dict = {
     "ps.fonttype": 42,
     "savefig.dpi": 300,
     "savefig.bbox": "tight",
-    "font.family": "Arial",
+    "font.family": "sans-serif",
     "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans"],
     "axes.spines.top": False,
     "axes.spines.right": False,

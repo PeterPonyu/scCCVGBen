@@ -1,4 +1,10 @@
-"""Font helpers shared by manuscript figure renderers."""
+"""Font helpers shared by manuscript figure renderers.
+
+Arial is not a free font, so this repository does not contain it. The figures
+use an Arial that is installed on the computer or lies in the folder named by
+``SCCCVGBEN_FONT_DIR``. Without one they use Liberation Sans, which has the
+same letter widths, and then DejaVu Sans, which comes with Matplotlib.
+"""
 from __future__ import annotations
 
 import os
@@ -11,7 +17,7 @@ def _repo_root() -> Path:
 
 
 def font_dir_candidates() -> tuple[Path, ...]:
-    """Return likely locations for the lab Arial font bundle."""
+    """Return the folders that may hold your own Arial files."""
     env = os.environ.get("SCCCVGBEN_FONT_DIR")
     candidates: list[Path] = []
     if env:
@@ -19,7 +25,6 @@ def font_dir_candidates() -> tuple[Path, ...]:
     root = _repo_root()
     candidates.extend([
         root / "fonts",
-        root / "site" / "static" / "fonts",
         root.parent / "FONTS",
         root.parent / "fonts",
     ])
@@ -50,9 +55,8 @@ def _looks_valid_ttf(path: Path) -> bool:
 def arial_font_paths() -> dict[str, Path]:
     """Find Arial regular/bold/italic faces in the configured font folders.
 
-    Files smaller than ``_MIN_VALID_TTF_BYTES`` are skipped — the lab font
-    bundle has shipped truncated Arial-Italic / Arial-Bold-Italic stubs in
-    the past which crash matplotlib's PDF font subsetter on embed.
+    Files smaller than ``_MIN_VALID_TTF_BYTES`` are skipped: truncated Arial
+    files crash matplotlib's PDF font subsetter on embed.
     """
     names = {
         "regular": ("Arial.ttf", "arial.ttf"),
@@ -90,6 +94,31 @@ def arial_font_path(*, bold: bool = False, italic: bool = False) -> Path | None:
     if italic:
         return paths.get("italic") or paths.get("regular")
     return paths.get("regular")
+
+
+def _installed_font(family: str, *, bold: bool, italic: bool) -> Path | None:
+    """Return the file of an installed font family, or ``None``."""
+    try:
+        from matplotlib import font_manager
+    except Exception:
+        return None
+    wanted = font_manager.FontProperties(
+        family=family,
+        weight="bold" if bold else "normal",
+        style="italic" if italic else "normal",
+    )
+    try:
+        return Path(font_manager.findfont(wanted, fallback_to_default=False))
+    except ValueError:
+        return None
+
+
+def figure_font_path(*, bold: bool = False, italic: bool = False) -> Path | None:
+    """Return the font file for PIL: Arial, else Liberation Sans, else DejaVu Sans."""
+    path = arial_font_path(bold=bold, italic=italic)
+    for family in ("Arial", "Liberation Sans", "DejaVu Sans"):
+        path = path or _installed_font(family, bold=bold, italic=italic)
+    return path
 
 
 def register_arial_with_matplotlib() -> bool:
