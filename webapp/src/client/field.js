@@ -61,16 +61,16 @@ function groups() { const g = new Map(); all.forEach((m) => { const e = g.get(gr
 const first = (g, key) => [...g].sort((a, b) => b[key] - a[key]);
 /** title, sentence, groups in their order, name of the first column */
 const views = {
-  tissue(g) { return ['By tissue', `${first(g, 'n')[0].name} has the most data sets, ${low(first(g, 'cells')[0].name)} the most cells. ${g.filter((e) => e.n === 1).length} of the ${g.length} labels have a single data set.`, first(g, 'cells'), 'Tissue']; },
+  tissue(g) { return ['By tissue', `${first(g, 'n')[0].name} has the most data sets, ${low(first(g, 'cells')[0].name)} the most cells.`, first(g, 'cells'), 'Tissue']; },
   organism(g) { const s = first(g, 'n'); return ['By organism', `${s[0].name} and ${low(s[1].name)} make up ${s[0].n + s[1].n} of the 200 data sets.`, s, 'Organism']; },
-  assay(g) { const top = Math.max(...all.filter((m) => m.square).map((m) => m.cells)); return ['By assay', `As many data sets of each, but ${all.filter((m) => !m.square && m.cells > top).length} of the scRNA-seq sets are larger than the largest scATAC-seq set, which has ${num(top)} cells.`, first(g, 'cells'), 'Assay']; },
-  year(g) { return ['By year', `The year of the submission to GEO. Most data sets are from ${first(g.filter((e) => e.name !== 'No date'), 'n')[0].name}.`, g.sort((a, b) => +(a.name === 'No date') - +(b.name === 'No date') || a.name.localeCompare(b.name)), 'Year']; },
-  cells(g) { const c = all.map((m) => m.cells).filter(Boolean).sort((a, b) => b - a), mid = c.length / 2; return ['By number of cells', `Half of the data sets with a number have fewer than ${num(Math.round((c[Math.ceil(mid) - 1] + c[Math.floor(mid)]) / 2))} cells. The two largest hold ${Math.round((100 * (c[0] + c[1])) / total)} % of all cells.`, bins.map((b) => g.find((e) => e.name === b[0])), 'Cells']; },
+  assay(g) { const top = Math.max(...all.filter((m) => m.square).map((m) => m.cells)); return ['By assay', `100 data sets of each assay. The largest scATAC-seq data set has ${num(top)} cells.`, first(g, 'cells'), 'Assay']; },
+  year(g) { return ['By year', `Year of submission to GEO. Most data sets are from ${first(g.filter((e) => e.name !== 'No date'), 'n')[0].name}.`, g.sort((a, b) => +(a.name === 'No date') - +(b.name === 'No date') || a.name.localeCompare(b.name)), 'Year']; },
+  cells(g) { const c = all.map((m) => m.cells).filter(Boolean).sort((a, b) => b - a), mid = c.length / 2; return ['By number of cells', `Median ${num(Math.round((c[Math.ceil(mid) - 1] + c[Math.floor(mid)]) / 2))} cells per data set.`, bins.map((b) => g.find((e) => e.name === b[0])), 'Cells']; },
 };
 function overview() {
   const [title, text, list, name] = views[by](groups()), rest = list.length > 12 ? list.splice(9) : [], sum = (key) => rest.reduce((n, e) => n + e[key], 0);
   const row = (e, more) => `<tr${more ? '' : ` data-g="${e.name}"`}><th scope="row">${e.name}</th><td>${e.n}</td><td>${e.cells ? num(e.cells) : '–'}</td></tr>`;
-  return `<h2>${title}</h2><p>${text} Pick a mark to read its card.</p><table class="c-tally"><thead><tr><th scope="col">${name}</th><td>Data sets</td><td>${by === 'cells' ? 'Together' : 'Cells'}</td></tr></thead><tbody>${list.map((e) => row(e)).join('')}${rest.length ? row({ name: `${rest.length} more`, n: sum('n'), cells: sum('cells') }, true) : ''}</tbody></table>`;
+  return `<h2>${title}</h2><p>${text} Select a mark for details.</p><table class="c-tally"><thead><tr><th scope="col">${name}</th><td>Data sets</td><td>${by === 'cells' ? 'Total cells' : 'Cells'}</td></tr></thead><tbody>${list.map((e) => row(e)).join('')}${rest.length ? row({ name: `${rest.length} more`, n: sum('n'), cells: sum('cells') }, true) : ''}</tbody></table>`;
 }
 function show() {
   const m = at && byId.get(at), q = find.value.trim();
@@ -81,7 +81,7 @@ function show() {
     return;
   }
   const hits = q ? all.filter((e) => words(q)(e.text)).sort((a, b) => b.cells - a.cells) : [];
-  panel.innerHTML = q ? `<h2>${hits.length ? `${sets(hits.length)} with “<span></span>”` : 'No data set with “<span></span>”'}</h2><ul class="c-hits">${hits.slice(0, 9).map((e) => `<li><button type="button" data-id="${e.id}"><i class="f-well${e.square ? ' is-square' : ''}"${e.square ? ' data-kind="simulated"' : ''}></i><b>${e.id}</b><span>${e.cells ? num(e.cells) : 'n. r.'}</span></button></li>`).join('')}</ul>${hits.length > 9 ? `<p class="f-soft">and ${hits.length - 9} more, all lit up on the left</p>` : ''}`
+  panel.innerHTML = q ? `<h2>${hits.length ? `${sets(hits.length)} with “<span></span>”` : 'No data set with “<span></span>”'}</h2><ul class="c-hits">${hits.slice(0, 9).map((e) => `<li><button type="button" data-id="${e.id}"><i class="f-well${e.square ? ' is-square' : ''}"${e.square ? ' data-kind="simulated"' : ''}></i><b>${e.id}</b><span>${e.cells ? num(e.cells) : 'n. r.'}</span></button></li>`).join('')}</ul>${hits.length > 9 ? `<p class="f-soft">and ${hits.length - 9} more</p>` : ''}`
     : overview();
   if (q) panel.querySelector('h2 span').textContent = q;
 }

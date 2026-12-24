@@ -11,9 +11,9 @@
   },
   "modality": { "scRNA": "RNA", "scATAC": "ATAC" },
   "groups": {
-    "scCCVGBen_encoders": ["Encoders", "Graph encoder", "The encoder varies and the graph stays k-NN Euclidean."],
-    "graph_constructions": ["Graph constructions", "Graph construction", "The graph varies and the encoder stays GAT."],
-    "baselines": ["Baselines", "Baseline", "The method gives a latent embedding, which is scored with the same 20 metrics."]
+    "scCCVGBen_encoders": ["Encoders", "Graph encoder", "Encoder comparison on the k-NN Euclidean graph."],
+    "graph_constructions": ["Graph constructions", "Graph construction", "Graph comparison with the GAT encoder."],
+    "baselines": ["Baselines", "Baseline", "Reference method, evaluated with the same 20 metrics."]
   },
   "family": {
     "attention": "Attention",
@@ -22,15 +22,15 @@
     "baseline": "Baseline"
   },
   "metrics": {
-    "clustering": ["Clustering", "How compact and how well separated the clusters of the latent space are."],
-    "dre": ["Two-dimensional view", "How well a UMAP or a t-SNE of the latent space keeps its neighbourhoods and distances."],
-    "lse": ["Shape of the latent space", "Read from the latent space itself, mostly from the eigenvalues of its covariance."]
+    "clustering": ["Clustering", "Compactness and separation of the clusters in the latent space."],
+    "dre": ["Two-dimensional view", "Preservation of neighbourhoods and distances in the UMAP or t-SNE view."],
+    "lse": ["Shape of the latent space", "Geometry of the latent space, mostly from the eigenvalues of its covariance."]
   },
   "rules": {
-    "kNN_euclidean": "A cell is joined to its k nearest cells by straight-line distance, and to every cell that has it among its own k nearest.",
-    "kNN_cosine": "A cell is joined to the k cells that lie in the most similar direction, seen from the origin. How far out a cell lies plays no part.",
-    "snn": "Two cells are joined if their lists of k nearest cells have at least one cell in common. The more they share, the thicker the line.",
-    "mutual_knn": "Two cells are joined only if each is among the k nearest cells of the other. Cells at the rim can stay alone.",
-    "gaussian_threshold": "Two cells are joined if they are closer than 0.46 σ, the distance at which the weight falls to 0.9. Here σ is the median distance between cells."
+    "kNN_euclidean": "Each cell is connected to its k nearest neighbours by Euclidean distance; the edges are symmetric.",
+    "kNN_cosine": "Each cell is connected to the k cells with the highest cosine similarity, independent of magnitude.",
+    "snn": "Two cells are connected if they share at least one of their k nearest neighbours. Line width shows the number of shared neighbours.",
+    "mutual_knn": "Two cells are connected only if each is among the k nearest neighbours of the other.",
+    "gaussian_threshold": "Two cells are connected if their Gaussian weight exceeds 0.9, a distance below 0.46 σ, with σ the median distance between cells."
   }
 }

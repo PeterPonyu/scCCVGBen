@@ -13,23 +13,23 @@
     {{- end }}
   {{- end }}
   {{ if $fixed }}</nav>{{ else }}</div>{{ end }}
-  <div class="g-plot"><noscript><p>The drawing needs JavaScript. The five rules are written out beside it.</p></noscript><span class="g-ax">gene A</span><span class="g-ay">gene B</span></div>
+  <div class="g-plot"><noscript><p>The illustration needs JavaScript.</p></noscript><span class="g-ax">gene A</span><span class="g-ay">gene B</span></div>
   <div class="g-side"><div class="g-defs">
   {{- range $list }}
     {{- if or (not $fixed) (eq $fixed .name) }}
     <div class="g-def" data-def="{{ .name }}">
       {{ if not $fixed }}<h2><a href="{{ printf "methods/%s/" (partial "fn/slug.html" .name) | relURL }}">{{ replace .name "_" "_<wbr>" | safeHTML }}</a></h2>
-      <p class="f-soft">{{ replaceRE `(w=exp\S+)` `<span class="a-nb">$1</span>` (htmlEscape .description) | safeHTML }}</p>{{ else }}<h2>The rule</h2>{{ end }}
+      <p class="f-soft">{{ replaceRE `(w=exp\S+)` `<span class="a-nb">$1</span>` (htmlEscape .description) | safeHTML }}</p>{{ else }}<h2>Definition</h2>{{ end }}
       <p>{{ index site.Data.labels.rules .name }}</p>
     </div>
     {{- end }}
   {{- end }}
     </div>
     <div class="g-k"><label for="g-k">Nearest cells, <i>k</i></label><output for="g-k">5</output><input id="g-k" class="f-slider" type="range" min="2" max="15" value="5"></div>
-    <dl class="g-facts"><div><dt>Edges</dt><dd data-f="edges"></dd></div><div><dt>Neighbours per cell</dt><dd data-f="mean"></dd></div><div><dt>Cells without a neighbour</dt><dd data-f="alone"></dd></div><div><dt>Separate pieces</dt><dd data-f="parts"></dd></div></dl>
+    <dl class="g-facts"><div><dt>Edges</dt><dd data-f="edges"></dd></div><div><dt>Neighbours per cell</dt><dd data-f="mean"></dd></div><div><dt>Isolated cells</dt><dd data-f="alone"></dd></div><div><dt>Connected components</dt><dd data-f="parts"></dd></div></dl>
     <div class="g-hist" aria-hidden="true"></div>
   </div>
-  <p class="g-say" aria-live="polite">Pick a cell to see which cells it is joined to, and why.</p>
-  <figcaption>Drawing, not data: 60 made-up cells and two made-up genes. The rules are those of the benchmark code, where <i>k</i> is 15.</figcaption>
+  <p class="g-say" aria-live="polite">Select a cell to see its neighbours.</p>
+  <figcaption>Illustration with 60 simulated cells and two genes. The benchmark uses <i>k</i> = 15.</figcaption>
 </figure>
 <script src="{{ "graphs.js" | relURL }}" defer></script>

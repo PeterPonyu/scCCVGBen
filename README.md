@@ -3,9 +3,9 @@
 [![PyPI](https://img.shields.io/pypi/v/scccvgben.svg)](https://pypi.org/project/scccvgben/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24272134.svg)](https://doi.org/10.5281/zenodo.24272134)
 
-A 200-dataset single-cell representation-learning benchmark and a Python
-package for the centroid-coupled variational graph attention autoencoder
-(100 scRNA-seq + 100 scATAC-seq, balanced).
+A single-cell representation-learning benchmark on 200 data sets
+(100 scRNA-seq and 100 scATAC-seq) and a Python package for the
+centroid-coupled variational graph attention autoencoder.
 
 The repository carries:
 
@@ -13,7 +13,7 @@ The repository carries:
 - the method and metric registries,
 - the Python package used to regenerate the benchmark,
 - the Hugo source for the public site,
-- the source of the cards site (`webapp/`), an overview of the same records.
+- the source of the cards site (`webapp/`).
 
 ## Install
 
@@ -21,7 +21,7 @@ The repository carries:
 pip install scccvgben
 ```
 
-This installs PyTorch 2.15 or older: PyTorch 2.16 removed `torch.jit.script`, which PyTorch Geometric 2.8.1 still needs.
+The package requires PyTorch below 2.16.
 
 The reference graph model also needs `torch-sparse` and `torch-scatter`, in builds that match your PyTorch. The newest ones are for PyTorch 2.12:
 
@@ -41,7 +41,7 @@ per `(dataset, method)` row.
 - `scccvgben/` — Python package
 - `scripts/` — data curation and sweep runners
 - `data/` — dataset metadata CSVs
-- `figures/` — generated figures (raw screenshots in `figures/site_shots/` stay local)
+- `figures/` — generated figures
 - `site/` — Hugo source for the public site
 - `webapp/` — source of the cards site
 - `tests/` — smoke tests
@@ -50,8 +50,7 @@ per `(dataset, method)` row.
 
 - **Figure 1 — site and benchmark overview.** Render with `scripts/make_figure1_site.py`.
 - **Figure 2 — model architecture and benchmark axes.** Render with `scripts/make_figure2_model_architecture.py`.
-- Generated figure binaries are not committed.
-- The figures use Arial if it is installed or if `SCCCVGBEN_FONT_DIR` names a folder that holds it, otherwise Liberation Sans or DejaVu Sans. Arial is not a free font and is not part of this repository.
+- The figures use Arial if it is installed or if `SCCCVGBEN_FONT_DIR` names a folder that holds it, otherwise Liberation Sans or DejaVu Sans.
 
 ## Sites
 

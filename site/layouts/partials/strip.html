@@ -3,8 +3,8 @@
 {{- $lo := math.Log 500 }}{{ $w := sub (math.Log 1000000) $lo -}}
 <section class="a-near"><h2>Number of cells</h2><div class="a-side">
 {{- if gt .cell_count 0 }}{{ $more := len (where $all "cell_count" "gt" .cell_count) }}
-<p>{{ partial "fn/cells.html" .cell_count }} cells. {{ if eq $more 0 }}No data set of the benchmark has more.{{ else }}{{ $more }} of the {{ len $all }} data sets with a reported number {{ cond (eq $more 1) "has" "have" }} more.{{ end }}</p>
-{{- else }}<p>Not reported for this data set. The strip shows the {{ len $all }} data sets that have a number.</p>{{ end }}
+<p>{{ partial "fn/cells.html" .cell_count }} cells. {{ if eq $more 0 }}The largest data set of the benchmark.{{ else }}{{ $more }} of {{ len $all }} data sets {{ cond (eq $more 1) "is" "are" }} larger.{{ end }}</p>
+{{- else }}<p>Not reported. The strip shows the other data sets.</p>{{ end }}
 <p class="a-key"><span><i class="f-well"></i>RNA above</span><span data-kind="simulated"><i class="f-well is-square"></i>ATAC below</span></p></div>
 <div class="a-strip" aria-hidden="true">
   <svg viewBox="0 0 1000 40" preserveAspectRatio="none"><path d="{{ partialCached "strip-path.html" (dict "kind" "scRNA" "y" 0) "rna" }}"/><path class="is-atac" d="{{ partialCached "strip-path.html" (dict "kind" "scATAC" "y" 21) "atac" }}"/></svg>

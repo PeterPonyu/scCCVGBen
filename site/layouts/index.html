@@ -1,15 +1,15 @@
 {{ define "main" }}
 <div class="f-wrap">
   <div class="f-head-block">
-    <h1>The same 60 cells, five graphs</h1>
-    <p class="f-lead">A graph encoder learns from each cell and from the cells it is joined to. scCCVGBen compares five ways to join them, with 14 encoders, 13 baselines and 20 metrics on 200 single-cell data sets. This atlas has a page for every one of them.</p>
+    <h1>scCCVGBen atlas</h1>
+    <p class="f-lead">A benchmark of graph encoders for single-cell data: 200 data sets, 14 encoders, 5 graph constructions, 13 baselines and 20 metrics.</p>
   </div>
   {{ partial "graphs.html" (dict) }}
 </div>
 
 <section class="f-section" id="data-sets" data-kind="data"><div class="f-wrap">
   <div class="a-head">
-    <div><h2>Data sets</h2><p>100 scRNA-seq and 100 scATAC-seq. Each line opens a record. There is also <a class="f-link" href="{{ "datasets/" | relURL }}">the list with titles</a>.</p></div>
+    <div><h2>Data sets</h2><p>100 scRNA-seq and 100 scATAC-seq, also as a <a class="f-link" href="{{ "datasets/" | relURL }}">list with titles</a>.</p></div>
     <div class="f-seg" role="group" aria-label="Order of the data sets"><button type="button" data-by="tissue" aria-pressed="true">By tissue</button><button type="button" data-by="organism" aria-pressed="false">By organism</button></div>
   </div>
   <div class="f-filter"><div class="f-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="search" data-find placeholder="GEO number, title, tissue, method or metric" aria-label="Find a data set, a method or a metric" autocomplete="off"></div></div>
@@ -21,12 +21,12 @@
 <section class="f-section" id="methods" data-kind="methods"><div class="f-wrap a-methods">
   <div>
     <h2><a href="{{ "methods/" | relURL }}">Encoders and graphs</a></h2>
-    <p>Each filled well is a version of scCCVGBen that was run: every encoder on the k-NN Euclidean graph, and GAT on all five graphs.</p>
+    <p>Evaluated combinations: 14 encoders on the k-NN Euclidean graph, and GAT on all five graphs.</p>
     {{ partial "matrix.html" (dict "short" true) }}
   </div>
   <div>
     <h2><a href="{{ "methods/#baselines" | relURL }}">Baselines</a></h2>
-    <p>Scored with the same 20 metrics.</p>
+    <p>Evaluated with the same 20 metrics.</p>
     <ul class="a-list">
     {{- range site.Data.methods.baselines }}
       <li data-name><a href="{{ printf "methods/%s/" (partial "fn/slug.html" .name) | relURL }}">{{ .name }}</a><span>{{ partial "fn/brief.html" .description }}</span></li>
@@ -36,7 +36,7 @@
 </div></section>
 
 <section class="f-section" id="metrics" data-kind="metrics"><div class="f-wrap">
-  <div class="a-head"><div><h2><a href="{{ "metrics/" | relURL }}">Metrics</a></h2><p>20 metrics in three families, all computed from the latent space that a method gives.</p></div></div>
+  <div class="a-head"><div><h2><a href="{{ "metrics/" | relURL }}">Metrics</a></h2><p>20 metrics of the latent space in three families.</p></div></div>
   {{ partial "metrics.html" . }}
 </div></section>
 <script src="{{ "atlas.js" | relURL }}" defer></script>

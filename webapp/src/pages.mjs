@@ -9,7 +9,7 @@ export const SITE = 'https://peterponyu.github.io/scccvgben-next/';
 const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const to = (path) => `${base}/${path}`;
 const HOME = 'https://peterponyu.github.io/', ATLAS = 'https://peterponyu.github.io/scCCVGBen/', PORTAL = 'https://peterponyu.github.io/scportal/', AUTOSELECT = 'https://peterponyu.github.io/scportal/autoselect/';
-const CODE = 'https://github.com/PeterPonyu/scCCVGBen', PUBLISH = 'https://github.com/PeterPonyu/scccvgben-next', DOI = 'https://doi.org/10.3389/fgene.2026.1822168', DATE = '28 April 2026';
+const CODE = 'https://github.com/PeterPonyu/scCCVGBen', DOI = 'https://doi.org/10.3389/fgene.2026.1822168', DATE = '28 April 2026';
 const cut = (s, n = 157) => (s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`);
 
 /* ---- the frame */
@@ -57,7 +57,7 @@ ${scripts.map((s) => html`<script ${raw(s.endsWith('.js') && s.startsWith('/') ?
 ${body}
 </main>
 <footer class="f-foot"><div class="f-wrap">
-  <a href="${HOME}">Zeyu Fu</a><a href="${DOI}">Article: ${DOI.slice(8)}</a><a href="${CODE}">Code on GitHub</a><a href="${PUBLISH}">Publishing repository</a><a href="${CODE}/blob/main/LICENSE">MIT licence</a><a href="${to('supplementary-figure/')}">Supplementary Figure S1</a><a href="${ATLAS}">The same records as a book</a><a href="${to('earlier/')}">Earlier version of this site</a><span>Data of ${DATE}</span>
+  <a href="${HOME}">Zeyu Fu</a><a href="${DOI}">Article: ${DOI.slice(8)}</a><a href="${CODE}">Code on GitHub</a><a href="${CODE}/blob/main/LICENSE">MIT licence</a><a href="${to('supplementary-figure/')}">Supplementary Figure S1</a><a href="${ATLAS}">Atlas</a><a href="${to('earlier/')}">Earlier version of this site</a><span>Data: ${DATE}</span>
 </div></footer>
 </body>
 </html>
@@ -84,10 +84,10 @@ const key = html`<p class="c-key" aria-hidden="true"><span><i class="f-well"></i
 
 /* ---- the start page */
 const home = page({
-  path: '', home: true, title: 'scCCVGBen cards: 200 single-cell data sets on one screen', scripts: ['field.js'],
-  text: 'The 200 data sets of the scCCVGBen benchmark as marks that regroup by tissue, organism, assay and year or line up by number of cells.',
+  path: '', home: true, title: 'scCCVGBen cards: 200 single-cell data sets', scripts: ['field.js'],
+  text: 'The 200 data sets of the scCCVGBen benchmark by tissue, organism, assay, year and number of cells.',
   body: html`<div class="f-wrap">
-<div class="c-top"><h1>200 data sets on one screen</h1><p class="f-lead">Each mark is a data set of the scCCVGBen benchmark, and its area is the number of cells. Regroup the marks, line them up by size, and pick one to read its card.</p></div>
+<div class="c-top"><h1>200 single-cell data sets</h1><p class="f-lead">Data sets of the scCCVGBen benchmark by tissue, organism, assay, year and size. The area of a mark shows the number of cells.</p></div>
 <div class="c-bar">${group([['tissue', 'Tissue'], ['organism', 'Organism'], ['assay', 'Assay'], ['year', 'Year'], ['cells', 'Number of cells']])}
 ${search('GEO number, title, tissue', 'Search the data sets')}
 <div class="f-seg c-view" role="group" aria-label="View"><button type="button" data-view="marks" aria-pressed="true">Marks</button><button type="button" data-view="table" aria-pressed="false">Table</button></div>
@@ -102,10 +102,10 @@ const organisms = [...new Set(datasets.map((d) => d.organism))].map((o) => [o, d
 const orders = [['5d', 'Most cells first'], ['5', 'Fewest cells first'], ['0', 'Record'], ['1', 'Title'], ['2', 'Assay'], ['3', 'Organism'], ['4', 'Tissue'], ['6d', 'Newest first'], ['6', 'Oldest first']];
 const list = page({
   path: 'datasets/', title: 'Data sets', scripts: ['list.js', '/assets/chain/plate.js'],
-  text: 'The 200 data sets of the scCCVGBen benchmark as a table to sort and filter: assay, organism, tissue, number of cells, date and PubMed number.',
+  text: 'The 200 data sets of the scCCVGBen benchmark as a table: assay, organism, tissue, number of cells, date and PubMed number.',
   body: html`<div class="f-wrap">
-<div class="f-head-block f-two"><div class="f-text"><h1>Data sets</h1><p class="f-lead">The 200 records of the benchmark as a table: 100 scRNA-seq and 100 scATAC-seq. Sort it by any column, or filter it; the plate follows.</p>
-<p>Six scATAC-seq records have no public accession; they keep a neutral identifier. The same records <a href="${to('')}">as marks</a>, and <a href="${ATLAS}datasets/">by tissue in the atlas</a>.</p></div>
+<div class="f-head-block f-two"><div class="f-text"><h1>Data sets</h1><p class="f-lead">The 200 data sets of the benchmark as a sortable table: 100 scRNA-seq and 100 scATAC-seq.</p>
+<p>Other views: <a href="${to('')}">marks</a>, <a href="${ATLAS}datasets/">atlas by tissue</a>.</p></div>
 <well-plate site="cards"></well-plate></div>
 <div class="c-bar">${search('GEO number, title, source or tissue', 'Search the data sets')}
 <div class="f-seg" role="group" aria-label="Assay"><button type="button" data-assay="" aria-pressed="true">All</button><button type="button" data-assay="RNA" aria-pressed="false"><i class="f-well"></i>RNA</button><button type="button" data-assay="ATAC" aria-pressed="false" data-kind="simulated"><i class="f-well is-square"></i>ATAC</button></div>
@@ -117,12 +117,12 @@ ${dataTable()}
 });
 
 /* ---- one data set: its card, and the heap it lies in */
-const more = (d) => { const n = known.filter((o) => o.cells > d.cells).length; return n ? `${n} of ${known.length} have more` : 'none has more'; };
+const more = (d) => { const n = known.filter((o) => o.cells > d.cells).length; return n ? `${n} of ${known.length} are larger` : 'largest data set'; };
 function neighbours(d) {
   const by = (k) => datasets.filter((o) => o[k] === d[k]), tissue = by('place'), organism = by('organism'), assay = by('assay');
   if (tissue.length > 1) return { same: tissue, text: `${{ Unknown: 'Tissue unknown', Other: 'Other tissues' }[d.place] || d.place}, ${tissue.length} data sets` };
-  if (organism.length > 1) return { same: organism, text: `The only one filed under ${low(d.place)}; here with the ${organism.length} ${low(d.organism)} data sets` };
-  return { same: assay, text: `The only ${low(d.organism)} data set; here with all ${assay.length} from sc${d.assay}-seq` };
+  if (organism.length > 1) return { same: organism, text: `${d.organism}, ${organism.length} data sets` };
+  return { same: assay, text: `sc${d.assay}-seq, ${assay.length} data sets` };
 }
 const heaps = new Map();
 function pile(same) {
@@ -136,9 +136,9 @@ function heapDrawing(d, { same, text }) {
   const shape = (m, s, cls) => (m.square ? `<rect${cls} x="${(mid + m.x - s / 2).toFixed(1)}" y="${(y0 - m.y - s / 2).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" rx="${(s * 0.22).toFixed(1)}"/>` : `<circle${cls} cx="${x(m)}" cy="${y(m)}" r="${(s / 2).toFixed(1)}"/>`);
   const count = (o) => (o.cells ? `${num(o.cells)} cells` : 'cells not reported'), say = (o) => `${o.id}, ${sample(o.organism, o.place)}, ${count(o)}`;
   const line = (o) => (['Unknown', 'Other'].includes(o.place) ? `${o.id}, ${low(o.organism)}, ${count(o)}` : say(o));   // under the drawing: one line on a phone
-  return html`<section class="c-heap"><h2>${text}</h2><p>The area of a mark is its number of cells. Pick one to open its card.</p>
+  return html`<section class="c-heap"><h2>${text}</h2><p>The area of a mark shows the number of cells.</p>
 <svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${text}">${raw(h.marks.map((m) => { const cls = ` class="${m.square ? 'is-atac' : ''}${m.cells ? '' : ' is-open'}"`; return m.id === d.id ? `<g aria-label="${esc(m.id)}, this record">${shape(m, m.s, cls)}${shape(m, m.s + 9, ' class="c-ring"')}</g>` : `<a href="${to(`datasets/${m.id}/`)}" aria-label="${esc(say(m.d))}">${shape(m, m.s, cls)}<text x="0" y="${H - 6}">${esc(line(m.d))}</text></a>`; }).join(''))}<path d="M0 ${y0 + 1.5}H${W}"/><text class="is-first" x="0" y="${H - 6}">${line(d)}</text></svg>
-<p class="c-ways">See it on the start page by ${raw([['tissue', 'tissue', ', '], ['organism', 'organism', ', '], ['year', 'year', ' or '], ['cells', 'number of cells', '.']].map(([k, t, after]) => `<a class="f-link" href="${to('')}?${k === 'tissue' ? '' : `by=${k}&amp;`}id=${encodeURIComponent(d.id)}">${t}</a>${after}`).join(''))}</p></section>`;
+<p class="c-ways">On the start page by ${raw([['tissue', 'tissue', ', '], ['organism', 'organism', ', '], ['year', 'year', ' or '], ['cells', 'number of cells', '.']].map(([k, t, after]) => `<a class="f-link" href="${to('')}?${k === 'tissue' ? '' : `by=${k}&amp;`}id=${encodeURIComponent(d.id)}">${t}</a>${after}`).join(''))}</p></section>`;
 }
 const turn = (word, prev, next) => html`<nav class="c-turn" aria-label="Neighbours">${prev && html`<a rel="prev" href="${prev[1]}"><span>${word[0]}</span> <b>${breaks(prev[0])}</b></a>`}${next && html`<a rel="next" href="${next[1]}"><span>${word[1]}</span> <b>${breaks(next[0])}</b></a>`}</nav>`;
 const path = (section, text, link, here) => html`<nav class="c-path" aria-label="Place on this site"><a href="${to(section)}">${text}</a><span aria-hidden="true">/</span><a href="${link}">${here}</a></nav>`;
@@ -146,12 +146,12 @@ const path = (section, text, link, here) => html`<nav class="c-path" aria-label=
 const records = bySize.map((d, i) => {
   const facts = [['Accession', esc(d.GSE) + (d.geo_url ? '' : ' <small>no public accession</small>')], ['Assay', `sc${d.assay}-seq`], ['Organism', esc(d.organism)], ['Tissue', esc(d.place) + (d.placeNote ? ` <small>${esc(d.placeNote)}</small>` : '')],
     ['Cells', d.cells ? `${num(d.cells)} <small>${more(d)}</small>` : 'Not reported'], ['Submitted', esc(d.submission_date || '–')], ['PubMed', d.papers.length ? String(html`${pubmed(d)}`) : '–', true], ['Source name in GEO', esc(d.source_name || '–'), true]];
-  if (d.description !== d.geo_title) facts.push(['Note in the benchmark list', esc(d.description), true]);
+  if (d.description !== d.geo_title) facts.push(['Note', esc(d.description), true]);
   const links = [['Atlas page', `${ATLAS}datasets/${d.id.toLowerCase()}/`]]; if (d.geo_url) links.unshift([`Open in ${d.geo_url.includes('ebi.ac.uk') ? 'ENA' : 'GEO'}`, d.geo_url, 'main']);
   const kin = neighbours(d), beside = (n) => bySize[n] && [bySize[n].id, to(`datasets/${bySize[n].id}/`)];
   return page({
     path: `datasets/${d.id}/`, title: `${d.id}, ${sample(d.organism, d.place)}`,
-    text: `${d.organism}${sample(d.organism, d.place).slice(d.organism.length)}, sc${d.assay}-seq, ${d.cells ? `${num(d.cells)} cells` : 'number of cells not reported'}. ${d.geo_title || 'A data set of the scCCVGBen benchmark, with its accession and its neighbours.'}`,
+    text: `${d.organism}${sample(d.organism, d.place).slice(d.organism.length)}, sc${d.assay}-seq, ${d.cells ? `${num(d.cells)} cells` : 'number of cells not reported'}. ${d.geo_title || 'Data set of the scCCVGBen benchmark.'}`,
     body: html`<div class="f-wrap c-rec">${path('datasets/', 'Data sets', `${to('datasets/')}?q=${encodeURIComponent(low(d.place))}`, d.place)}
 <div class="f-stage c-stage"><div class="c-two is-rec">${raw(card({ kind: 'data', square: d.square, name: d.id, lead: d.title, facts, links }, 1))}${heapDrawing(d, kin)}</div></div>
 ${turn(['Next larger', 'Next smaller'], beside(i - 1), beside(i + 1))}</div>`,
@@ -178,19 +178,19 @@ function tilesPage({ section, title, lead, by, list, rank, note, scripts = [], t
 }
 const methodsPage = tilesPage({
   section: 'methods', title: 'Methods', list: methods, hint: 'GAT, scVI, scikit-learn …', scripts: ['graphs.js'],
-  text: 'The 14 encoders, 5 graph constructions and 13 baselines of the scCCVGBen benchmark as tiles that regroup by role, family and year of the paper.',
-  lead: html`14 encoders, 5 ways to build the cell graph and 13 baselines. Regroup them, and pick one to read its card. <a href="${ATLAS}methods/">The atlas</a> shows which encoder was run on which graph.`,
-  by: [['role', 'Role'], ['family', 'Family'], ['year', 'Year of the paper']],
-  rank: { role: ['Encoder', 'Graph construction', 'Baseline'], family: ['Attention', 'Message passing', 'Graph construction', 'From scikit-learn', 'Variational autoencoder', 'Reference row'], year: [] },
-  note: html`<h2>Two sweeps and a comparison</h2><div class="c-sweeps"><svg viewBox="0 0 90 244" role="img" aria-label="A grid of 14 encoders by 5 graph constructions. One column and one row are filled.">${raw(Array.from({ length: 70 }, (_, i) => { const x = i % 5, y = Math.floor(i / 5); return `<rect x="${x * 18 + 1}" y="${y * 17.4 + 1}" width="15" height="14.4" rx="2.5"${x === 0 || y === 0 ? ' class="is-run"' : ''}/>`; }).join(''))}</svg><div><p><b>14 encoders</b> on one graph, k-NN Euclidean: the filled column.</p><p><b>5 graphs</b> with one encoder, GAT: the filled row.</p><p><b>13 baselines</b> give a latent embedding in their own way.</p></div></div><h2>What the families do</h2><dl class="c-family">${[['Attention', 'learns a weight for each neighbour'], ['Message passing', 'takes a sum, a mean or a maximum over the neighbours'], ['From scikit-learn', 'decomposes the data without a graph'], ['Variational autoencoder', 'learns a latent space without a graph']].map(([f, does]) => html`<div><dt>${f} <span>${methods.filter((m) => m.family === f).length}</span></dt><dd>${does}</dd></div>`)}</dl><p class="f-soft">Pick a tile to read its card.</p>`,
+  text: 'The 14 encoders, 5 graph constructions and 13 baselines of the scCCVGBen benchmark by role, family and year of publication.',
+  lead: html`14 encoders, 5 graph constructions and 13 baselines. The <a href="${ATLAS}methods/">atlas</a> lists the evaluated combinations.`,
+  by: [['role', 'Role'], ['family', 'Family'], ['year', 'Year']],
+  rank: { role: ['Encoder', 'Graph construction', 'Baseline'], family: ['Attention', 'Message passing', 'Graph construction', 'Matrix decomposition', 'Variational autoencoder', 'Reference row'], year: [] },
+  note: html`<h2>Benchmark design</h2><div class="c-sweeps"><svg viewBox="0 0 90 244" role="img" aria-label="A grid of 14 encoders by 5 graph constructions. One column and one row are filled.">${raw(Array.from({ length: 70 }, (_, i) => { const x = i % 5, y = Math.floor(i / 5); return `<rect x="${x * 18 + 1}" y="${y * 17.4 + 1}" width="15" height="14.4" rx="2.5"${x === 0 || y === 0 ? ' class="is-run"' : ''}/>`; }).join(''))}</svg><div><p><b>14 encoders</b> on the k-NN Euclidean graph (filled column)</p><p><b>5 graphs</b> with the GAT encoder (filled row)</p><p><b>13 baselines</b> as reference methods</p></div></div><h2>Families</h2><dl class="c-family">${[['Attention', 'learned weight for each neighbour'], ['Message passing', 'sum, mean or maximum over the neighbours'], ['Matrix decomposition', 'scikit-learn methods without a graph'], ['Variational autoencoder', 'deep models without a graph']].map(([f, does]) => html`<div><dt>${f} <span>${methods.filter((m) => m.family === f).length}</span></dt><dd>${does}</dd></div>`)}</dl><p class="f-soft">Select a method for details.</p>`,
 });
 const metricsPage = tilesPage({
   section: 'metrics', title: 'Metrics', list: metrics, hint: 'ASW, UMAP, eigenvalue …',
-  text: 'The 20 metrics of the scCCVGBen benchmark as tiles that regroup by family, by the space they are computed on and by direction.',
-  lead: html`Three score the clusters, ten ask how well a UMAP or a t-SNE keeps the latent space, seven describe the latent space itself. Regroup them, and pick one to read its card.`,
+  text: 'The 20 metrics of the scCCVGBen benchmark by family, space and direction.',
+  lead: html`Three for clustering, ten for the UMAP and t-SNE views, and seven for the geometry of the latent space.`,
   by: [['family', 'Family'], ['space', 'Space'], ['direction', 'Direction']],
-  rank: { family: ['Clustering', 'Two-dimensional view', 'Shape of the latent space'], space: ['Latent space', 'UMAP', 't-SNE'], direction: ['Higher is better', 'Lower is better', 'Not stated'] },
-  note: html`<h2>The same five, twice</h2><svg class="c-spaces" viewBox="0 0 316 176" role="img" aria-label="Ten metrics describe the latent space. Five compare it with its UMAP and the same five with its t-SNE."><path d="M96 88 250 38M96 88 250 138"/><circle cx="76" cy="88" r="62"/><circle cx="262" cy="38" r="36"/><circle cx="262" cy="138" r="36"/><text x="76" y="86"><tspan class="is-big">10</tspan><tspan x="76" dy="22">latent space</tspan></text><text x="262" y="43">UMAP</text><text x="262" y="143">t-SNE</text><g><circle cx="177" cy="61.7" r="15"/><circle cx="177" cy="114.3" r="15"/><text x="177" y="67.5" class="is-big">5</text><text x="177" y="120" class="is-big">5</text></g></svg><p>Distance correlation, Q local, Q global, K max and overall quality compare a two-dimensional view with the latent space, once for UMAP and once for t-SNE.</p><p>The data files state a direction for ASW, DAV and CAL.</p><p class="f-soft">Pick a tile to read its card.</p>`,
+  rank: { family: ['Clustering', 'Two-dimensional view', 'Shape of the latent space'], space: ['Latent space', 'UMAP', 't-SNE'], direction: ['Higher is better', 'Lower is better', 'Not specified'] },
+  note: html`<h2>Metrics by space</h2><svg class="c-spaces" viewBox="0 0 316 176" role="img" aria-label="Ten metrics describe the latent space. Five compare it with its UMAP and the same five with its t-SNE."><path d="M96 88 250 38M96 88 250 138"/><circle cx="76" cy="88" r="62"/><circle cx="262" cy="38" r="36"/><circle cx="262" cy="138" r="36"/><text x="76" y="86"><tspan class="is-big">10</tspan><tspan x="76" dy="22">latent space</tspan></text><text x="262" y="43">UMAP</text><text x="262" y="143">t-SNE</text><g><circle cx="177" cy="61.7" r="15"/><circle cx="177" cy="114.3" r="15"/><text x="177" y="67.5" class="is-big">5</text><text x="177" y="120" class="is-big">5</text></g></svg><p>Distance correlation, Q local, Q global, K max and overall quality compare the latent space with its UMAP and its t-SNE view.</p><p class="f-soft">Select a metric for details.</p>`,
 });
 
 const one = { methods: 'method', metrics: 'metric' };
@@ -205,34 +205,34 @@ ${turn([`Previous ${one[section]}`, `Next ${one[section]}`], beside(i - 1), besi
 const methodRecords = methods.map((m, i) => {
   const kin = methods.filter((o) => o.role === m.role), n = kin.filter((o) => o.family === m.family).length;
   return tileRecord('methods', methods, i, {
-    title: `${m.name}, ${low(m.role)}`, text: `${m.role} in the scCCVGBen benchmark. ${m.description}. ${m.roleNote}`, kin, heading: `One of ${kin.length} ${low(m.role)}s`, kinNote: n < kin.length && n > 1 && `In full colour: the ${n} of the family “${low(m.family)}”.`,
-    extra: m.rule ? `<div class="c-rule"><svg viewBox="0 0 100 100" data-mini="${m.name}" aria-hidden="true"></svg><p>${esc(m.rule)} <small>Drawing, not data: 60 made-up cells${m.name.includes('gaussian') ? '' : ', <i>k</i> = 5'}.</small></p></div>` : '',
-    facts: [['Role', esc(m.role)], ...(m.family === m.role ? [] : [['Family', esc(m.family)]]), ['Row label in the result tables', `<code>${breaks(m.row)}</code>`, true], ['In the benchmark', esc(m.roleNote), true]],
+    title: `${m.name}, ${low(m.role)}`, text: `${m.role} in the scCCVGBen benchmark. ${m.description}. ${m.roleNote}`, kin, heading: `${kin.length} ${low(m.role)}s`, kinNote: n < kin.length && n > 1 && `Filled: ${low(m.family)} (${n})`,
+    extra: m.rule ? `<div class="c-rule"><svg viewBox="0 0 100 100" data-mini="${m.name}" aria-hidden="true"></svg><p>${esc(m.rule)} <small>Illustration with 60 simulated cells${m.name.includes('gaussian') ? '' : ', <i>k</i> = 5'}.</small></p></div>` : '',
+    facts: [['Role', esc(m.role)], ...(m.family === m.role ? [] : [['Family', esc(m.family)]]), ['Label in the result tables', `<code>${breaks(m.row)}</code>`, true], ['In the benchmark', esc(m.roleNote), true]],
   });
 });
 const metricRecords = metrics.map((m, i) => tileRecord('metrics', metrics, i, {
-  title: `${m.name}, metric`, text: `Metric of the scCCVGBen benchmark. ${m.description}. ${m.familyNote}`, kin: metrics, short: true, heading: `One of ${metrics.length} metrics`, kinNote: `In full colour: the ${metrics.filter((o) => o.family === m.family).length} of the family “${low(m.family)}”.`,
-  facts: [['Family', esc(m.family)], ['Space', esc(m.space)], ...(m.note ? [['Direction', esc(m.note)]] : []), ...(m.twin ? [[`The same for ${m.space === 'UMAP' ? 't-SNE' : 'UMAP'}`, `<a href="${to(`metrics/${m.twin}/`)}">${breaks(m.twin)}</a>`]] : []), ['Computed by', `<code>${esc(m.source).replaceAll('.', '.<wbr>').replaceAll('_', '_<wbr>')}</code>`, true], ['What the family measures', esc(m.familyNote), true]],
+  title: `${m.name}, metric`, text: `Metric of the scCCVGBen benchmark. ${m.description}. ${m.familyNote}`, kin: metrics, short: true, heading: `${metrics.length} metrics`, kinNote: `Filled: ${low(m.family)} (${metrics.filter((o) => o.family === m.family).length})`,
+  facts: [['Family', esc(m.family)], ['Space', esc(m.space)], ...(m.note ? [['Direction', esc(m.note)]] : []), ...(m.twin ? [[`The same for ${m.space === 'UMAP' ? 't-SNE' : 'UMAP'}`, `<a href="${to(`metrics/${m.twin}/`)}">${breaks(m.twin)}</a>`]] : []), ['Computed by', `<code>${esc(m.source).replaceAll('.', '.<wbr>').replaceAll('_', '_<wbr>')}</code>`, true], ['Description of the family', esc(m.familyNote), true]],
 }));
 
 /* ---- the other sites */
-const sites = [['atlas', 'scCCVGBen atlas', 'scCCVGBen/', 'The same 200 records as a reference book.'], ['mccvae', 'MCCVAE portal', 'MCCVAE/', 'Data sets, models and metrics of the MCCVAE study.'], ['laior', 'LAIOR Benchmarks', 'liora-ui/', 'Data sets, models and metrics of the LAIOR study.'], ['iaode', 'iAODE', 'iAODE/', html`Studies and <a href="${HOME}iAODE/explorer/">simulated trajectories</a> of the iAODE study.`], ['gahib', 'GAHIB', 'gahib-site/', 'Data sets, methods and metrics of the GAHIB study.']];
+const sites = [['atlas', 'scCCVGBen atlas', 'scCCVGBen/', 'The same 200 data sets as a reference atlas.'], ['mccvae', 'MCCVAE portal', 'MCCVAE/', 'Data sets, models and metrics of MCCVAE.'], ['laior', 'LAIOR Benchmarks', 'liora-ui/', 'Data sets, models and metrics of LAIOR.'], ['iaode', 'iAODE', 'iAODE/', html`Studies and <a href="${HOME}iAODE/explorer/">simulated trajectories</a> of iAODE.`], ['gahib', 'GAHIB', 'gahib-site/', 'Data sets, methods and metrics of GAHIB.']];
 const integration = page({
   path: 'resource-integration/', title: 'Connected sites', kind: 'code', scripts: ['sites.js'],
-  text: 'How the scCCVGBen cards connect to the homepage, SCPortal, the atlas and the other benchmark sites, and which studies they share.',
+  text: 'Data sets, metrics and methods that scCCVGBen shares with the other benchmark sites.',
   body: html`<div class="f-wrap c-connect">
-<div class="c-top"><h1>How this site connects to the others</h1><p class="f-lead">The data sets, metrics and methods of scCCVGBen are also on the other public sites. The homepage and SCPortal lead here, and each data card names the other sites that show the same study.</p></div>
-<section class="f-stage c-stage" data-kind="data"><h2>The same studies on the other sites</h2><p class="c-shared" hidden>One bar is one public study of this benchmark, in the same place in every row: scRNA-seq first, then scATAC-seq.</p>
+<div class="c-top"><h1>Connected sites</h1><p class="f-lead">Data sets, metrics and methods that scCCVGBen shares with the other benchmark sites.</p></div>
+<section class="f-stage c-stage" data-kind="data"><h2>Shared studies</h2><p class="c-shared" hidden>Each bar is one public study, in the same order in every row: scRNA-seq, then scATAC-seq.</p>
 <div class="f-tablebox"><table class="f-table c-sites"><thead><tr><th scope="col">Site</th><th scope="col" class="c-shared" hidden>Studies in common</th><th scope="col" class="is-num c-shared" hidden>Studies</th><th scope="col" class="is-num c-shared" hidden>Metrics</th><th scope="col" class="is-num c-shared" hidden>Methods</th></tr></thead><tbody>
 ${sites.map(([id, name, link, what]) => html`<tr data-site="${id}"><td><a href="${HOME}${link}">${name}</a><small>${what}</small></td><td class="c-bars c-shared" hidden></td><td class="is-num c-shared" data-n="data" hidden></td><td class="is-num c-shared" data-n="metrics" hidden></td><td class="is-num c-shared" data-n="methods" hidden></td></tr>
-`)}</tbody></table></div><p class="f-cap c-shared" hidden>Counted from the index that all sites share. It lists a study by its GEO series, so several records of one series count once.</p></section>
+`)}</tbody></table></div><p class="f-cap c-shared" hidden>Studies are counted by GEO series.</p></section>
 <div class="c-threes">
-<section data-kind="code"><h2>Where to start</h2><dl class="c-dl">
-<div><dt><a href="${HOME}">Homepage</a></dt><dd>Papers, software, and <a href="${HOME}resources/">one index</a> that finds every page of a data set, a metric or a method.</dd></div>
-<div><dt><a href="${PORTAL}">SCPortal</a></dt><dd>The <a href="${PORTAL}datasets/">data sets</a>, <a href="${PORTAL}benchmarks/">metrics</a> and models of all benchmark sites, with links to each site that shows them. <a href="${AUTOSELECT}">AutoSelect</a> goes from a question about the data to a method; its scores are examples.</dd></div>
-<div><dt><a href="${to('')}">scCCVGBen</a></dt><dd>One card for each data set of this benchmark, with its methods and metrics.</dd></div></dl></section>
-<section><h2>What this site holds</h2><dl class="c-dl is-count">
-<div data-kind="data"><dt>${datasets.length}</dt><dd><a href="${to('datasets/')}">records</a></dd></div><div data-kind="methods"><dt>${methods.length}</dt><dd><a href="${to('methods/')}">methods</a></dd></div><div data-kind="metrics"><dt>${metrics.length}</dt><dd><a href="${to('metrics/')}">metrics</a></dd></div><div data-kind="data"><dt>${summary.restricted_datasets}</dt><dd><a href="${to('datasets/')}?q=restricted">records without a public accession</a></dd></div></dl></section>
+<section data-kind="code"><h2>Overview sites</h2><dl class="c-dl">
+<div><dt><a href="${HOME}">Homepage</a></dt><dd>Publications, software and an <a href="${HOME}resources/">index</a> of all data sets, metrics and methods.</dd></div>
+<div><dt><a href="${PORTAL}">SCPortal</a></dt><dd><a href="${PORTAL}datasets/">Data sets</a>, <a href="${PORTAL}benchmarks/">metrics</a> and methods of all benchmarks, and the <a href="${AUTOSELECT}">AutoSelect</a> demo of method ranking.</dd></div>
+<div><dt><a href="${to('')}">scCCVGBen</a></dt><dd>Data sets, methods and metrics of this benchmark as cards.</dd></div></dl></section>
+<section><h2>Contents</h2><dl class="c-dl is-count">
+<div data-kind="data"><dt>${datasets.length}</dt><dd><a href="${to('datasets/')}">records</a></dd></div><div data-kind="methods"><dt>${methods.length}</dt><dd><a href="${to('methods/')}">methods</a></dd></div><div data-kind="metrics"><dt>${metrics.length}</dt><dd><a href="${to('metrics/')}">metrics</a></dd></div></dl></section>
 </div></div>`,
 });
 
@@ -242,8 +242,8 @@ const supplement = page({
 });
 
 const missing = page({
-  path: '404/', title: 'Page not found', text: 'This address has no page on the scCCVGBen cards site.', lost: true,
-  body: html`<div class="f-wrap c-lost"><h1>This page does not exist</h1><p class="f-lead">The address may have a typing error, or the record has another name. All records are on <a href="${to('')}">one screen</a> and in <a href="${to('datasets/')}">one table</a>.</p></div>`,
+  path: '404/', title: 'Page not found', text: 'The pages of the scCCVGBen cards site.', lost: true,
+  body: html`<div class="f-wrap c-lost"><h1>Page not found</h1><p class="f-lead">All data sets are on the <a href="${to('')}">start page</a> and in the <a href="${to('datasets/')}">table</a>.</p></div>`,
 });
 
 export const pages = [home, list, ...records, methodsPage, ...methodRecords, metricsPage, ...metricRecords, integration, supplement];

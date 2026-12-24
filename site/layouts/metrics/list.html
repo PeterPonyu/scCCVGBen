@@ -2,14 +2,14 @@
 {{- $m := site.Data.metrics }}{{ $l := site.Data.labels.metrics }}
 <div class="f-wrap" data-kind="metrics">
   <div class="f-head-block"><h1>Metrics</h1>
-    <p class="f-lead">20 numbers per run in three families. Three score the clusters, ten ask how well a UMAP or a t-SNE keeps the latent space, seven describe the latent space itself.</p></div>
+    <p class="f-lead">20 metrics in three families: three for clustering, ten for the UMAP and t-SNE views, seven for the geometry of the latent space.</p></div>
   {{- range $g := slice "clustering" "dre" "lse" }}
   <section class="{{ if eq $g "clustering" }}a-first{{ else }}a-near{{ end }}" id="{{ $g }}"><h2>{{ index (index $l $g) 0 }}</h2>
     <p class="a-intro">{{ index (index $l $g) 1 }}</p>
-    <div class="f-tablebox"><table class="f-table is-stack a-mtab"><thead><tr><th scope="col" class="m-1">Metric</th><th scope="col">What it is</th>{{ if eq $g "clustering" }}<th scope="col" class="m-3">Direction</th>{{ end }}<th scope="col" class="m-4">Computed by</th></tr></thead><tbody>
+    <div class="f-tablebox"><table class="f-table is-stack a-mtab"><thead><tr><th scope="col" class="m-1">Metric</th><th scope="col">Description</th>{{ if eq $g "clustering" }}<th scope="col" class="m-3">Direction</th>{{ end }}<th scope="col" class="m-4">Computed by</th></tr></thead><tbody>
     {{- range index $m $g }}<tr><td class="is-id"><a href="{{ printf "metrics/%s/" (partial "fn/slug.html" .name) | relURL }}">{{ replace .name "_" "_<wbr>" | safeHTML }}</a></td><td class="is-main">{{ .description }}</td>{{ if eq $g "clustering" }}<td class="is-dir">{{ .note }}</td>{{ end }}<td class="f-mono">{{ replace (replace .source "." ".<wbr>") "_" "_<wbr>" | safeHTML }}</td></tr>{{ end }}
     </tbody></table></div></section>
   {{- end }}
-  <p class="f-soft a-end">DRE and LSE are two evaluators in the code: dimensionality-reduction evaluation and latent-space evaluation. All metrics as a file: <a class="f-link" href="{{ "metrics.json" | relURL }}">metrics.json</a>.</p>
+  <p class="f-soft a-end">DRE: dimensionality-reduction evaluation. LSE: latent-space evaluation. Data file: <a class="f-link" href="{{ "metrics.json" | relURL }}">metrics.json</a>.</p>
 </div>
 {{ end }}

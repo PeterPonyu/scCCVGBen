@@ -2,7 +2,7 @@
 {{- $row := .row }}{{ $col := .col }}{{ $short := .short -}}
 {{- $graphs := site.Data.methods.graph_constructions -}}
 <div class="f-tablebox"><table class="a-matrix">
-<caption class="a-sr">Encoders by graph constructions. Yes means that this version of scCCVGBen was run.</caption>
+<caption class="a-sr">Encoders by graph constructions; yes marks an evaluated combination.</caption>
 <thead><tr><th scope="col">Encoder</th>
 {{- range $graphs }}<th scope="col"{{ if eq .name $col }} class="is-here"{{ end }}><a href="{{ printf "methods/%s/" (partial "fn/slug.html" .name) | relURL }}" data-name>{{ replace .name "_" "_<wbr>" | safeHTML }}</a></th>{{ end }}</tr></thead>
 <tbody>

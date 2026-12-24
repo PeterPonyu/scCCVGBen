@@ -52,12 +52,12 @@
     $('.g-out').innerHTML = quiet || !last ? '' : paths([...old.values()].filter((e) => !next.has(key(e))));
     last = g;
     const free = now === 'gaussian_threshold';
-    slider.disabled = free; $('.g-k').classList.toggle('is-off', free); $('.g-k output').textContent = free ? 'not used by this rule' : k;
+    slider.disabled = free; $('.g-k').classList.toggle('is-off', free); $('.g-k output').textContent = free ? 'not used' : k;
     const f = { edges: g.edges.length, mean: `${g.mean.toFixed(1)} (${g.min} to ${g.max})`, alone: g.alone, parts: g.parts };
     $$('[data-f]').forEach((e) => { e.textContent = f[e.dataset.f]; });
     $$('.g-def').forEach((e) => { e.hidden = e.dataset.def !== now; });
     $$('.g-pick [data-graph]').forEach((b) => { if (!fixed) b.setAttribute('aria-pressed', b.dataset.graph === now); const t = graph(b.dataset.graph, k); b.querySelector('.g-n').textContent = `${t.edges.length} edges`; b.querySelector('svg').innerHTML = small(t); });
-    svg.setAttribute('aria-label', `60 cells joined by the rule ${now}${free ? '' : `, k = ${k}`}: ${g.edges.length} edges, ${g.mean.toFixed(1)} neighbours per cell on average. The arrow keys move between the cells.`);
+    svg.setAttribute('aria-label', `60 cells connected by ${now}${free ? '' : `, k = ${k}`}: ${g.edges.length} edges, ${g.mean.toFixed(1)} neighbours per cell on average. The arrow keys move between the cells.`);
     pick(at);
   }
 
@@ -71,27 +71,27 @@
   function pick(i) {
     at = i; const g = graph(now, k), geo = $('.g-geo'), hot = $('.g-hot'), say = $('.g-say');
     svg.classList.toggle('is-picked', i !== null); $$('.g-cells .is-on,.g-cells .is-at').forEach((c) => c.classList.remove('is-on', 'is-at')); $$('.g-cells [aria-selected]').forEach((c) => c.removeAttribute('aria-selected')); geo.innerHTML = hot.innerHTML = ''; bars();
-    if (i === null) { svg.removeAttribute('aria-activedescendant'); say.textContent = 'Pick a cell to see which cells it is joined to, and why.'; return; }
+    if (i === null) { svg.removeAttribute('aria-activedescendant'); say.textContent = 'Select a cell to see its neighbours.'; return; }
     const c = (j) => $(`#g-c${j}`), p = P[i], own = g.own && g.own[i], to = g.to[i];
     svg.setAttribute('aria-activedescendant', `g-c${i}`); c(i).classList.add('is-at'); c(i).setAttribute('aria-selected', 'true'); to.forEach((j) => c(j).classList.add('is-on'));
     hot.innerHTML = paths(g.edges.filter((e) => e[0] === i || e[1] === i));
     const ring = (r) => `<circle cx="${X(p)}" cy="${Y(p)}" r="${(r * U).toFixed(1)}"/>`, name = `Cell ${i + 1}`, more = own ? to.filter((j) => !own.includes(j)).length : 0;
     // the rim of the chosen k: half-way between the k-th and the next cell, so that the shape holds these k and no other
     const rim = (f) => { const d = P.map((q, j) => [f(q), j]).filter((e) => e[1] !== i).map((e) => e[0]).sort((a, b) => a - b); return Math.min(d[k - 1] * 1.12, (d[k - 1] + d[k]) / 2); }, circle = () => ring(rim((q) => dist(p, q)));
-    const extra = more ? ` and ${plural(more, 'cell')} that ${more === 1 ? 'has' : 'have'} it among ${more === 1 ? 'its' : 'their'} own ${k}` : '';
+    const extra = more ? ` and ${plural(more, 'cell')} with this cell among ${more === 1 ? 'its' : 'their'} own ${k}` : '';
     let text;
-    if (now === 'kNN_euclidean') { geo.innerHTML = circle(); text = `the ${k} nearest, inside the circle,${extra || ' and no other'}`; }
+    if (now === 'kNN_euclidean') { geo.innerHTML = circle(); text = `the ${k} nearest (circle)${extra}`; }
     if (now === 'kNN_cosine') {
       const w = rim((q) => Math.abs(angle(q) - angle(p))), lo = angle(p) - w, hi = angle(p) + w, far = 860, e = (t) => `${(O[0] + far * Math.cos(t)).toFixed(1)} ${(O[1] - far * Math.sin(t)).toFixed(1)}`;
-      geo.innerHTML = `<path d="M${O.join(' ')}L${e(lo)}L${e(hi)}Z"/>`; text = `the ${k} closest in direction, inside the wedge,${extra || ' and no other'}`;
+      geo.innerHTML = `<path d="M${O.join(' ')}L${e(lo)}L${e(hi)}Z"/>`; text = `the ${k} most similar in direction (wedge)${extra}`;
     }
-    if (now === 'snn') { geo.innerHTML = circle(); text = `each has at least one of the ${k} cells in the circle among its own ${k} nearest`; }
+    if (now === 'snn') { geo.innerHTML = circle(); text = `each shares at least one of the ${k} nearest neighbours (circle)`; }
     if (now === 'mutual_knn') {
       geo.innerHTML = circle() + own.filter((j) => !to.includes(j)).map((j) => `<path class="is-no" d="${line([i, j])}"/>`).join('');
-      say.textContent = to.length === k ? `${name} is joined to all ${k} cells in the circle: each has it among its own ${k} nearest.` : `${name} is joined to ${to.length || 'none'} of the ${k} cells in the circle. The other${k - to.length > 1 ? 's, with dashed lines,' : ', with a dashed line,'} ${k - to.length > 1 ? 'do' : 'does'} not have it among ${k - to.length > 1 ? 'their' : 'its'} own ${k} nearest.`; return;
+      say.textContent = to.length === k ? `${name} is connected to all ${k} nearest cells (circle).` : `${name} is connected to ${to.length || 'none'} of the ${k} nearest cells (circle). Dashed: not mutual.`; return;
     }
-    if (now === 'gaussian_threshold') { geo.innerHTML = ring(reach); text = to.length ? 'all that lie inside the circle, which has the same size for every cell' : ''; }
-    say.textContent = to.length ? `${name} is joined to ${plural(to.length, 'cell')}: ${text}.` : `${name} is alone: no other cell lies inside the circle, which has the same size for every cell.`;
+    if (now === 'gaussian_threshold') { geo.innerHTML = ring(reach); text = to.length ? 'all cells within the threshold distance (circle)' : ''; }
+    say.textContent = to.length ? `${name} is connected to ${plural(to.length, 'cell')}: ${text}.` : `${name} has no neighbour within the threshold distance (circle).`;
   }
 
   svg.addEventListener('pointerdown', (e) => {

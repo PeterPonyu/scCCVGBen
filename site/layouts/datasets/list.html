@@ -2,8 +2,8 @@
 <div class="f-wrap" data-kind="data">
   <div class="f-head-block f-two">
     <div class="f-text"><h1>Data sets</h1>
-      <p class="f-lead">200 single-cell data sets: 100 scRNA-seq and 100 scATAC-seq. The metadata come from GEO and ENA. Six scATAC-seq records have no public accession; they keep a neutral identifier.</p>
-      <p>Below they stand by tissue, with the title of each. <a href="{{ site.Params.CiteSite }}">On the cards site</a> the same records can be regrouped and sorted.</p></div>
+      <p class="f-lead">200 single-cell data sets, 100 scRNA-seq and 100 scATAC-seq, with metadata from GEO and ENA.</p>
+      <p>Listed by tissue. The <a href="{{ site.Params.CiteSite }}">cards site</a> also groups them by organism, assay, year and size.</p></div>
     <well-plate site="atlas"></well-plate>
   </div>
   <div class="f-filter">
@@ -18,11 +18,11 @@
     {{- range partialCached "fn/register.html" "all" }}
     <tbody id="{{ .tissue }}"{{ with .note }} class="has-note"{{ end }}><tr class="a-group"><th colspan="6" scope="colgroup"><div><h2>{{ .name }}</h2><span>{{ len .rows }}</span>{{ with .note }}<small>{{ . }}</small>{{ end }}</div></th></tr>
     {{- range .rows }}
-    <tr data-a="{{ .modality }}" data-o="{{ .species }}" data-t="{{ replace .tissue "_" " " }}"><td class="a-tis"></td><td class="is-id"><span class="f-tag"{{ if eq .modality "scATAC" }} data-kind="simulated"{{ end }}><i class="f-well{{ if eq .modality "scATAC" }} is-square{{ end }}"></i><span class="a-sr">{{ index site.Data.labels.modality .modality }}</span></span><a href="{{ printf "datasets/%s/" (lower .id) | relURL }}">{{ .id }}</a></td><td class="is-main">{{ default "No online title recorded" .geo_title }}{{ with .source_name }} <span>{{ . }}</span>{{ end }}</td><td class="a-org">{{ humanize .species }}</td><td class="a-year">{{ with .submission_date }}{{ index (last 1 (split . " ")) 0 }}{{ else }}–{{ end }}</td><td class="is-num">{{ if gt .cell_count 0 }}{{ partial "fn/cells.html" .cell_count }}{{ else }}n. r.{{ end }}</td></tr>
+    <tr data-a="{{ .modality }}" data-o="{{ .species }}" data-t="{{ replace .tissue "_" " " }}"><td class="a-tis"></td><td class="is-id"><span class="f-tag"{{ if eq .modality "scATAC" }} data-kind="simulated"{{ end }}><i class="f-well{{ if eq .modality "scATAC" }} is-square{{ end }}"></i><span class="a-sr">{{ index site.Data.labels.modality .modality }}</span></span><a href="{{ printf "datasets/%s/" (lower .id) | relURL }}">{{ .id }}</a></td><td class="is-main">{{ default "Title not recorded" .geo_title }}{{ with .source_name }} <span>{{ . }}</span>{{ end }}</td><td class="a-org">{{ humanize .species }}</td><td class="a-year">{{ with .submission_date }}{{ index (last 1 (split . " ")) 0 }}{{ else }}–{{ end }}</td><td class="is-num">{{ if gt .cell_count 0 }}{{ partial "fn/cells.html" .cell_count }}{{ else }}n. r.{{ end }}</td></tr>
     {{- end }}</tbody>
     {{- end }}
   </table>
-  <p class="f-soft a-end">n. r. = number of cells not reported. The list as a file: <a class="f-link" href="{{ "datasets.json" | relURL }}">datasets.json</a>.</p>
+  <p class="f-soft a-end">n. r. = number of cells not reported. Data file: <a class="f-link" href="{{ "datasets.json" | relURL }}">datasets.json</a>.</p>
 </div>
 <script src="{{ "book.js" | relURL }}" defer></script>
 <script src="/assets/chain/plate.js" defer></script>

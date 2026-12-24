@@ -7,7 +7,7 @@ const data = (name) => JSON.parse(readFileSync(new URL(`../site/data/${name}.jso
 const faults = [];
 
 const home = read('index.html');
-for (const token of [SITE, 'name="robots" content="index, follow"', 'property="og:url"', 'PeterPonyu/scCCVGBen', 'PeterPonyu/scccvgben-next']) {
+for (const token of [SITE, 'name="robots" content="index, follow"', 'property="og:url"', 'PeterPonyu/scCCVGBen']) {
   if (!home.includes(token)) faults.push(`the start page lacks ${token}`);
 }
 

@@ -1,8 +1,8 @@
 ---
 title: "About"
 heading: "About scCCVGBen"
-lead: "A benchmark of graph-based representation learning on 200 single-cell data sets, 100 scRNA-seq and 100 scATAC-seq. This site documents its data sets, methods and metrics."
-description: "How the 200 data sets of scCCVGBen were described and preprocessed, how to cite the article in Frontiers in Genetics, and where the code and the lists are."
+lead: "A benchmark of graph-based representation learning on 200 single-cell data sets, 100 scRNA-seq and 100 scATAC-seq. The atlas lists its data sets, methods and metrics."
+description: "Metadata, preprocessing, citation, code and data files of the scCCVGBen benchmark."
 weight: 90
 ---
 
@@ -12,7 +12,7 @@ Species, tissue, submission date and PubMed numbers come from GEO, fetched with 
 
 ## Preprocessing
 
-Before training, every data set goes through the steps of its assay.
+Steps before training, by assay.
 
 | Assay | Steps |
 |-------|-------|
@@ -21,7 +21,7 @@ Before training, every data set goes through the steps of its assay.
 
 The code is in `scccvgben/data/preprocessing.py`.
 
-## Cite
+## Citation
 
 **scCCVGBen for Benchmarking of Single-Cell Representation Learning Anchored on a Centroid-Coupled Variational Graph Attention Autoencoder across scRNA-seq and scATAC-seq**
 
@@ -35,8 +35,11 @@ Fu, Z.<sup>#</sup>, Fu, J.<sup>#</sup>, Chen, C.<sup>#</sup>, Zhang, K., Wang, J
 
 ## Files of this site
 
-[datasets.json](../datasets.json), [methods.json](../methods.json), [metrics.json](../metrics.json) and [summary.json](../summary.json) hold everything that the pages show.
+[datasets.json](../datasets.json), [methods.json](../methods.json), [metrics.json](../metrics.json) and [summary.json](../summary.json) contain all records.
 
 ## Related sites
 
-[scCCVGBen cards](https://peterponyu.github.io/scccvgben-next/) shows the same records as marks that can be regrouped. [SCPortal](https://peterponyu.github.io/scportal/) holds the data sets, metrics and models of all benchmark sites. [AutoSelect](https://peterponyu.github.io/scportal/autoselect/) on that site goes from a question about the data to a method; its scores are examples. The [index of all public sites](https://peterponyu.github.io/resources/) finds every page of a data set, a metric or a method.
+- [scCCVGBen cards](https://peterponyu.github.io/scccvgben-next/): the data sets by tissue, organism, assay, year and size
+- [SCPortal](https://peterponyu.github.io/scportal/): data sets, metrics and methods of all benchmarks
+- [AutoSelect](https://peterponyu.github.io/scportal/autoselect/): interactive demo of method ranking
+- [Index](https://peterponyu.github.io/resources/) of data sets, metrics and methods on all sites
