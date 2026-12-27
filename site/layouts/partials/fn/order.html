@@ -1,0 +1,4 @@
+{{- /* the ids of all data sets in the order of the register, for "previous" and "next" */ -}}
+{{- $ids := slice -}}
+{{- range partialCached "fn/register.html" "all" }}{{ range .rows }}{{ $ids = $ids | append .id }}{{ end }}{{ end -}}
+{{- return $ids -}}

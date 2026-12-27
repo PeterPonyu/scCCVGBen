@@ -1,0 +1,7 @@
+<div class="a-reg" data-by="tissue">
+{{- range partialCached "fn/register.html" "all" }}
+<details open data-group="{{ .tissue }}"><summary><h3>{{ .name }}</h3>{{ with .note }}<small>{{ . }}</small>{{ end }}<span>{{ len .rows }}</span></summary><ul>
+{{- range .rows }}{{ partial "entry.html" . }}{{ end -}}
+</ul></details>
+{{- end }}
+</div>

@@ -1,0 +1,36 @@
+{
+  "tissue": {
+    "balf": ["BALF", "bronchoalveolar lavage fluid"],
+    "bone_marrow": ["Bone marrow"],
+    "hnscc": ["HNSCC", "head and neck squamous cell carcinoma"],
+    "neuro": ["Neuro"],
+    "pbmc": ["PBMC", "peripheral blood mononuclear cells"],
+    "pdx": ["PDX", "patient-derived xenograft"],
+    "stem_cell": ["Stem cell"],
+    "tcell": ["T cell"]
+  },
+  "modality": { "scRNA": "RNA", "scATAC": "ATAC" },
+  "groups": {
+    "scCCVGBen_encoders": ["Encoders", "Graph encoder", "Encoder comparison on the k-NN Euclidean graph."],
+    "graph_constructions": ["Graph constructions", "Graph construction", "Graph comparison with the GAT encoder."],
+    "baselines": ["Baselines", "Baseline", "Reference method, evaluated with the same 20 metrics."]
+  },
+  "family": {
+    "attention": "Attention",
+    "message-pass": "Message passing",
+    "graph": "Cell graph",
+    "baseline": "Baseline"
+  },
+  "metrics": {
+    "clustering": ["Clustering", "Compactness and separation of the clusters in the latent space."],
+    "dre": ["Two-dimensional view", "Preservation of neighbourhoods and distances in the UMAP or t-SNE view."],
+    "lse": ["Shape of the latent space", "Geometry of the latent space, mostly from the eigenvalues of its covariance."]
+  },
+  "rules": {
+    "kNN_euclidean": "Each cell is connected to its k nearest neighbours by Euclidean distance; the edges are symmetric.",
+    "kNN_cosine": "Each cell is connected to the k cells with the highest cosine similarity, independent of magnitude.",
+    "snn": "Two cells are connected if they share at least one of their k nearest neighbours. Line width shows the number of shared neighbours.",
+    "mutual_knn": "Two cells are connected only if each is among the k nearest neighbours of the other.",
+    "gaussian_threshold": "Two cells are connected if their Gaussian weight exceeds 0.9, a distance below 0.46 σ, with σ the median distance between cells."
+  }
+}

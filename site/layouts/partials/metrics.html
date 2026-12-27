@@ -1,0 +1,14 @@
+{{- /* the metrics by family, as on the start page */ -}}
+{{- $m := site.Data.metrics }}{{ $l := site.Data.labels.metrics -}}
+<div class="a-metrics"><div>
+  <div><h3>{{ index $l.clustering 0 }}</h3><p>{{ index $l.clustering 1 }}</p>
+    <dl class="a-defs is-short">{{ range $m.clustering }}<div><dt data-name><a href="{{ printf "metrics/%s/" (partial "fn/slug.html" .name) | relURL }}">{{ .name }}</a></dt><dd>{{ .description }}. {{ .note }}.</dd></div>{{ end }}</dl></div>
+  <div><h3>{{ index $l.dre 0 }}</h3><p>{{ index $l.dre 1 }}</p>
+    <table class="a-pairs"><thead><tr><th scope="col">Quantity</th><th scope="col">UMAP</th><th scope="col">t-SNE</th></tr></thead><tbody>
+    {{- range where $m.dre "name" "like" "_umap$" }}{{ $q := strings.TrimSuffix "_umap" .name }}
+    <tr><th scope="row">{{ replace $q "_" " " }}</th>{{ range slice "umap" "tsne" }}{{ $n := printf "%s_%s" $q . }}<td data-name><a href="{{ printf "metrics/%s/" (partial "fn/slug.html" $n) | relURL }}">{{ replace $n "_" "_<wbr>" | safeHTML }}</a></td>{{ end }}</tr>
+    {{- end }}</tbody></table></div>
+  </div><div>
+  <div><h3>{{ index $l.lse 0 }}</h3><p>{{ index $l.lse 1 }}</p>
+    <dl class="a-defs">{{ range $m.lse }}<div><dt data-name><a href="{{ printf "metrics/%s/" (partial "fn/slug.html" .name) | relURL }}">{{ replace .name "_" "_<wbr>" | safeHTML }}</a></dt><dd>{{ .description }}</dd></div>{{ end }}</dl></div>
+</div></div>

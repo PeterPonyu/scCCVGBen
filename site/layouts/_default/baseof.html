@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body class="f-page">
+<a class="f-skip" href="#main">Skip to the content</a>
+{{ partial "header.html" . }}
+<main id="main">
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "foot.html" . }}
+</body>
+</html>

@@ -1,0 +1,17 @@
+baseURL = "https://peterponyu.github.io/scCCVGBen/"
+languageCode = "en"
+title = "scCCVGBen atlas"
+# There are no tags or categories; their old addresses forward to the data sets (aliases in content/datasets/_index.md).
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  description = "Atlas of the scCCVGBen benchmark: 200 single-cell data sets, 14 graph encoders, 5 graph constructions, 13 baselines and 20 metrics, with a page for each."
+  CiteDOI = "https://doi.org/10.3389/fgene.2026.1822168"
+  CiteCode = "https://github.com/PeterPonyu/scCCVGBen"
+  CiteSite = "https://peterponyu.github.io/scccvgben-next/"
+  SeriesHomepage = "https://peterponyu.github.io/"
+  SeriesSCPortal = "https://peterponyu.github.io/scportal/"
+  SeriesAutoSelect = "https://peterponyu.github.io/scportal/autoselect/"
+
+[markup.goldmark.renderer]
+  unsafe = true

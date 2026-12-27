@@ -1,0 +1,12 @@
+{{- $s := .Section -}}
+<header class="f-head"><div class="f-wrap">
+  <a class="f-brand" href="{{ "/" | relURL }}"><img src="{{ "mark.svg" | relURL }}" alt="" width="30" height="30">scCCVGBen atlas</a>
+  <nav class="f-nav" aria-label="Site">
+    <a href="{{ "datasets/" | relURL }}" data-kind="data"{{ if eq $s "datasets" }} aria-current="{{ cond .IsSection "page" "true" }}"{{ end }}>Data sets</a>
+    <a href="{{ "methods/" | relURL }}" data-kind="methods"{{ if eq $s "methods" }} aria-current="{{ cond .IsSection "page" "true" }}"{{ end }}>Methods</a>
+    <a href="{{ "metrics/" | relURL }}" data-kind="metrics"{{ if eq $s "metrics" }} aria-current="{{ cond .IsSection "page" "true" }}"{{ end }}>Metrics</a>
+    <a href="{{ "about/" | relURL }}" data-kind="code"{{ if eq .RelPermalink ("about/" | relURL) }} aria-current="page"{{ end }}>About</a>
+    <a href="{{ site.Params.CiteSite }}">Cards</a>
+  </nav>
+  <button class="f-theme" type="button" data-theme-toggle aria-label="Light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+</div></header>

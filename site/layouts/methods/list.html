@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{- $m := site.Data.methods }}{{ $l := site.Data.labels }}
+<div class="f-wrap" data-kind="methods">
+  <div class="f-head-block"><h1>Methods</h1>
+    <p class="f-lead">14 encoders on one graph, one encoder on five graphs, and 13 baselines, evaluated with 20 metrics on 200 data sets.</p></div>
+  <section class="a-first" id="encoders"><h2>Encoders and graphs</h2>
+    <p class="a-intro">Filled marks: evaluated combinations.</p>
+    {{ partial "matrix.html" (dict) }}</section>
+</div>
+<section class="f-section a-line" id="graphs" data-kind="methods"><div class="f-wrap"><h2>Graph constructions</h2>
+  <p class="a-intro">Five constructions, illustrated with 60 simulated cells and <i>k</i> = 5.</p>
+  <ul class="a-five">
+  {{- range $m.graph_constructions }}
+    <li><a href="{{ printf "methods/%s/" (partial "fn/slug.html" .name) | relURL }}"><svg viewBox="0 0 100 100" data-mini="{{ .name }}" aria-hidden="true"></svg><b>{{ replace .name "_" "_<wbr>" | safeHTML }}</b></a><p>{{ .description }}</p></li>
+  {{- end }}
+  </ul></div></section>
+<section class="f-section" id="baselines" data-kind="methods"><div class="f-wrap"><h2>Baselines</h2>
+  <p class="a-intro">Reference methods, evaluated with the same 20 metrics.</p>
+  <ul class="a-list is-wide">
+  {{- range $m.baselines }}
+    <li><a href="{{ printf "methods/%s/" (partial "fn/slug.html" .name) | relURL }}">{{ .name }}</a><span>{{ .description }}</span></li>
+  {{- end }}
+  </ul>
+  <p class="f-soft a-end">Data file: <a class="f-link" href="{{ "methods.json" | relURL }}">methods.json</a>.</p>
+</div></section>
+<script src="{{ "graphs.js" | relURL }}" defer></script>
+{{ end }}

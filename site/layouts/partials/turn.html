@@ -1,0 +1,5 @@
+{{- $at := 0 }}{{ range $i, $x := .list }}{{ if eq $x $.name }}{{ $at = $i }}{{ end }}{{ end -}}
+<nav class="a-turn" aria-label="Neighbours in the register">
+  {{- if gt $at 0 }}{{ $p := index .list (sub $at 1) }}<a rel="prev" href="{{ printf "%s/%s/" .section (partial "fn/slug.html" $p) | relURL }}"><span>Previous {{ .word }}</span> <b>{{ replace $p "_" "_<wbr>" | safeHTML }}</b></a>{{ end }}
+  {{- if lt $at (sub (len .list) 1) }}{{ $p := index .list (add $at 1) }}<a rel="next" href="{{ printf "%s/%s/" .section (partial "fn/slug.html" $p) | relURL }}"><span>Next {{ .word }}</span> <b>{{ replace $p "_" "_<wbr>" | safeHTML }}</b></a>{{ end }}
+</nav>

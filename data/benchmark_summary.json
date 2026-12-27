@@ -1,0 +1,53 @@
+{
+  "total_datasets": 200,
+  "by_modality": {
+    "scrna": 100,
+    "scatac": 100
+  },
+  "by_species_manifest_corrected": {
+    "human": 133,
+    "mouse": 60,
+    "zebrafish": 5,
+    "rat": 1,
+    "pig": 1
+  },
+  "by_modality_species": {
+    "human": {
+      "scatac": 54,
+      "scrna": 79
+    },
+    "mouse": {
+      "scatac": 41,
+      "scrna": 19
+    },
+    "pig": {
+      "scatac": 0,
+      "scrna": 1
+    },
+    "rat": {
+      "scatac": 0,
+      "scrna": 1
+    },
+    "zebrafish": {
+      "scatac": 5,
+      "scrna": 0
+    }
+  },
+  "metadata_source": "GEO and ENA records; six restricted-access scATAC-seq samples carry no accession",
+  "tables": {
+    "data_sets": "data/benchmark_manifest.csv",
+    "GEO metadata": "data/geo_metadata_cache.json",
+    "file checks": "data/data_validation.csv",
+    "package": "scccvgben/data/datasets.csv"
+  },
+  "training": {
+    "hvg_count": 2000,
+    "cells_subsample": 3000
+  },
+  "inclusion_rules": [
+    "Cell Ranger output or another matrix of raw counts",
+    "one entry per sample; duplicates of a series removed",
+    "fewer than 5 million cells and fewer than 1000 cells per feature",
+    "species taken from the GEO record"
+  ]
+}

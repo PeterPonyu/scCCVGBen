@@ -1,0 +1,17 @@
+{
+  "name": "scccvgben-cards",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node build.mjs --serve",
+    "build": "node build.mjs",
+    "lint": "tsc -p .",
+    "check:metadata": "node ../scripts/check_webapp_metadata.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.39",
+    "typescript": "5.9.3"
+  }
+}
